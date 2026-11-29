@@ -1,5 +1,11 @@
 # Notes de version à coller dans les stores
 
+## 1.5.3 (prochaine version, pas encore publiée)
+
+Brouillon, à compléter jusqu’à la sortie (numéro à confirmer).
+
+- « Les baguettes de porte faut se les installer soi-même » : le « faut » familier (pour « il faut » ; aussi « fallait », « faudra », « faudrait ») n’est plus accordé avec le nom d’avant (« faillent ») ; « ils faut » reste corrigé en « il faut » ; signalé par un utilisateur.
+
 ## 1.5.2
 
 1.5.2 : correctifs (Teams web, signalements) et vitesse. Firefox, Chrome et Thunderbird.

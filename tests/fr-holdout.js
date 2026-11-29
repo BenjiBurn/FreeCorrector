@@ -388,4 +388,9 @@ module.exports = [
   ["S'il pleut demain, il faudrait rentrer les chaises.", null, null],
   ["Si tu as le temps, je voudrais te parler.", null, null],
   ["Si tu viens ce soir, on mangerait ensemble.", "mangerait", "mangera"],
+  // Signalé depuis l'extension (1.5.1) : « les baguettes de porte faut se les installer soi-même » proposait « faillent » (« (il) faut » familier, impersonnel).
+  ["Ahhhh et comme les Tesla, les baguettes de porte faut se les installer soi-même après la livraison !", null, null],
+  ["Les enfants faut les surveiller.", null, null],
+  ["Les papiers fallait les remplir avant.", null, null],
+  ["Ils faut partir maintenant.", "Ils", "Il"],
 ];

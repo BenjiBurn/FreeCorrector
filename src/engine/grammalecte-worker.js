@@ -813,6 +813,10 @@ function checkParagraph(paragraph) {
       const ms = verb ? spellChecker.getMorph(verb) : [];
       if (ms.some((x) => /:V[^/]*:(Ip|Iq|Is|If|K)(:\w+)*:3p/.test(x)) && !ms.some((x) => /:N/.test(x))) continue;
     }
+    // "les baguettes de porte faut se les installer soi-même": the familiar "(il) faut",
+    // impersonal, agrees with nothing; not "faillent" (faillir). "ils faut" stays underlined.
+    if (/conj_/.test(m.ruleId) && /^(faut|fallait|faudra|faudrait|fallut)$/i.test(m.word) &&
+        !/(^|[^\p{L}])(ils|elles|nous|vous|je|j['’]|tu)\s+((ne|n['’])\s*)?((me|te|se|nous|vous|en|y)\s+)*$/iu.test(before)) continue;
     // "T’es en forme toi !": after "en", "la", "ta"…, "forme" is a noun, not "forme-toi".
     if (/imp_union/.test(m.ruleId) &&
         /(^|[^\p{L}])(en|de|la|le|les|une|un|ta|ma|sa|ton|mon|son|cette|ce|bonne|pleine|super|grande|belle)\s+$/iu.test(paragraph.slice(Math.max(0, err.nStart - 20), err.nStart))) continue;
