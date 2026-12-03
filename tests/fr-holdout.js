@@ -393,4 +393,9 @@ module.exports = [
   ["Les enfants faut les surveiller.", null, null],
   ["Les papiers fallait les remplir avant.", null, null],
   ["Ils faut partir maintenant.", "Ils", "Il"],
+  // Signalé depuis l'extension (1.5.2) : « faire cela en présentiel » proposait « celer » (« cela » est le pronom, pas le verbe « celer »).
+  ["Concernant le tuto, ça peut être sympa de faire cela en présentiel de se prendre un café par la même occasion.", null, null],
+  ["Je voudrais voir cela de plus près.", null, null],
+  ["Il faut cela pour réussir.", null, null],
+  ["Je l'ai vu partit hier.", "partit", "partir"],
 ];
