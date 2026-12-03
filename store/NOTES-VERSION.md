@@ -6,6 +6,7 @@ Brouillon, à compléter jusqu’à la sortie (numéro à confirmer).
 
 - « Les baguettes de porte faut se les installer soi-même » : le « faut » familier (pour « il faut » ; aussi « fallait », « faudra », « faudrait ») n’est plus accordé avec le nom d’avant (« faillent ») ; « ils faut » reste corrigé en « il faut » ; signalé par un utilisateur.
 - « Faire cela en présentiel » : « cela » (le pronom) n’est plus pris pour le verbe « celer » après « faire », « voir », « falloir »… ; signalé par un utilisateur.
+- « Moi je suis tisane » (familier : « je suis plutôt tisane ») : un nom après « être » n’est plus corrigé en participe passé quand ce participe n’existe presque pas (« tisané ») ; « je suis fatigue » reste corrigé en « fatigué » ; signalé par un utilisateur.
 
 ## 1.5.2
 

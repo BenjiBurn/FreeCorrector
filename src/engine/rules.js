@@ -409,7 +409,9 @@ function fcCustomRules(paragraph, spellChecker, existing) {
     if (/^(suis|es|est|sommes|êtes|sont)$/.test(prevLower) && prev2 && FC_SUBJECTS.has(prev2.lower) &&
         /e$|es$|ent$/.test(t.lower) && fcHas(morph(t), /:V1.*:Ip/) && !fcHas(morph(t), /:(A|Q|W|G)/)) {
       const ppas = String(suggVerbPpas(t.lower, ":m:s") || "").split("|").filter(Boolean)[0];
-      if (ppas && ppas !== t.lower) add(t, ppas, "Après « être », il faut le participe passé.");
+      // ("Moi je suis tisane": a noun, when its participle is almost never used, "tisané".)
+      const rarePpas = fcHas(morph(t), /:N/) && typeof fcFrequency === "function" && fcFrequency(ppas || "") < 1;
+      if (ppas && ppas !== t.lower && !rarePpas) add(t, ppas, "Après « être », il faut le participe passé.");
     }
 
     // "Voila ce que je voulais dire" -> Voilà (the verb "voiler" needs a subject)

@@ -398,4 +398,9 @@ module.exports = [
   ["Je voudrais voir cela de plus près.", null, null],
   ["Il faut cela pour réussir.", null, null],
   ["Je l'ai vu partit hier.", "partit", "partir"],
+  // Signalé depuis l'app Windows (0.7.0) : « moi je suis tisane » proposait « tisané » (« être » + nom : « je suis plutôt thé », familier).
+  ["D’autres résignés auraient vidé une deux canettes de cervoise, moi je suis tisane alors va pour le liquide jaunâtre.", null, null],
+  ["Le soir, moi je suis tisane.", null, null],
+  ["Toi tu es bière, lui il est tisane.", null, null],
+  ["Je suis fatigue ce soir.", "fatigue", "fatigué"],
 ];
