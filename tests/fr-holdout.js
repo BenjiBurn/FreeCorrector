@@ -403,4 +403,10 @@ module.exports = [
   ["Le soir, moi je suis tisane.", null, null],
   ["Toi tu es bière, lui il est tisane.", null, null],
   ["Je suis fatigue ce soir.", "fatigue", "fatigué"],
+  // Signalé depuis l'extension (1.5.2) : « l'Education nationale » n'était pas souligné (un mot en majuscule au milieu de la phrase passait pour un nom propre).
+  ["Il travaille au ministère de l’Education nationale.", "Education", "Éducation"],
+  ["Le Ministère de l’Equipement a répondu.", "Equipement", "Équipement"],
+  ["Le joueur Eden Hazard est blessé.", null, null],
+  ["Il dîne avec Elise et Etienne.", null, null],
+  ["Le livre est paru chez Pearson Education en 2003.", null, null],
 ];

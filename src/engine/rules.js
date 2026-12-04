@@ -52,6 +52,27 @@ const FC_HONORIFIC = /(^|[\s(])(M|Mme|Mlle|MM|Mmes|Dr|Pr|Me|Mr|Mrs|Ms|St|Ste|Sr)
 const FC_INITIAL_BEFORE = /(^|[\s(.’'-])\p{Lu}\.$/u;
 const FC_ABBREVIATION_BEFORE = /(^|[\s(])(éd|Éd|éds|cf|coll|dir|trad|préf|rééd|ill|vol|chap|al)\.$/;
 
+// "l'Education nationale", "le Ministère de l'Equipement": a capital E without its
+// accent, on a word that is a common noun with it (éducation), is a typo, not a name.
+// Not "Eden Hazard": a name follows; not "Pearson Education": a name comes before, the
+// word is part of it (often English). (All capitals, "EDUCATION", stay accepted.)
+function fcMissingCapitalAccent(paragraph, start, word) {
+  if (word[0] !== "E" || word.length < 3 || typeof spellChecker === "undefined") return false;
+  if (/\p{Lu}[\p{L}.’'-]*\s+$/u.test(paragraph.slice(Math.max(0, start - 40), start))) return false;
+  try {
+    if (spellChecker.isValidToken(word)) return false;
+    const rest = word.slice(1).toLowerCase();
+    // A noun or an adjective: not only a verb form ("Elise", "que j'élise").
+    const common = ["é", "è", "ê"].some((a) => spellChecker.isValidToken(a + rest) &&
+      spellChecker.getMorph(a + rest).some((m) => /:[NA]/.test(m) && !/:M/.test(m)));
+    if (!common) return false;
+    const next = /^\s+(\p{Lu}[\p{L}’'-]*)/u.exec(paragraph.slice(start + word.length));
+    return !next || spellChecker.isValidToken(next[1].toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 function fcLooksLikeProperNoun(paragraph, start, word) {
   if (/\d/.test(word)) return true;
   if (word.length > 1 && word === word.toUpperCase()) return true;
@@ -60,6 +81,7 @@ function fcLooksLikeProperNoun(paragraph, start, word) {
   // @mentions and #hashtags
   if (/[@#][\w.-]*$/.test(paragraph.slice(Math.max(0, start - 30), start))) return true;
   if (word[0] === word[0].toLowerCase()) return false;
+  if (fcMissingCapitalAccent(paragraph, start, word)) return false;
   const before = paragraph.slice(0, start).trimEnd();
   // (An opening parenthesis starts a sentence only after the end of one: "(Ruy Blas en
   // 1872)", "(Agaricus bisporus)" are names in the middle of a sentence.)
