@@ -4,6 +4,28 @@
 dans le champ « Nouveautés de cette version » de la fiche, en français et en anglais
 (1500 caractères au maximum chacune).
 
+## 0.7.1
+
+0.7.1 : corrections suite aux signalements, avec les moteurs de l'extension 1.5.3 ; la demande d'avis arrive après 30 corrections (au lieu de 100) et s'ouvre dans la fenêtre de notation de Windows.
+
+**Français** :
+
+```text
+- Moins de fausses alertes, grâce à vos signalements : « faire cela » (plus de « celer »), « faut » familier pour « il faut », « je suis plutôt tisane »…
+- Mieux détecté : un E majuscule sans accent au milieu de la phrase (« l'Education nationale » → « l'Éducation nationale »).
+- Donner votre avis sur FreeCorrector se fait maintenant sans quitter l'app.
+Merci pour vos signalements !
+```
+
+**English** :
+
+```text
+- Fewer false alarms in French, thanks to your reports.
+- Better detection of a missing accent on a capital E in French ("l'Education nationale" → "l'Éducation nationale").
+- Rating FreeCorrector now happens without leaving the app.
+Thank you for your reports!
+```
+
 ## 0.7.0
 
 0.7.0 : WhatsApp, bouton « Signaler », moitiés de mots dans Word, avec les moteurs de l'extension 1.5.2.
