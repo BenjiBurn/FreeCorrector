@@ -1,5 +1,37 @@
 # Notes de version à coller dans les stores
 
+## 1.5.4
+
+1.5.4 : Thunderbird seulement (Firefox et Chrome restent en 1.5.3 : le changement ne s'exécute que dans la fenêtre de rédaction de Thunderbird).
+
+**Français, Thunderbird** (« Notes de version », à coller à la main) :
+
+```text
+• Corrigé : dans un message en texte brut, Couper (Ctrl+X ou Édition > Couper) ne faisait plus rien quand FreeCorrector était actif. Merci pour le signalement !
+```
+
+**English** (Thunderbird):
+
+```text
+• Fixed: in a plain text message, Cut (Ctrl+X or Edit > Cut) did nothing while FreeCorrector was on. Thanks for the report!
+```
+
+**Notes aux testeurs** (Thunderbird, en anglais) :
+
+```text
+No account or login is needed. Everything runs locally (CSP connect-src 'self'): no network requests, no data collected, no remote code. Our own code is neither minified nor bundled; the engines in vendor/ are unmodified copies of Grammalecte 2.3.0 and harper.js 2.10.0 (see NOTE_FOR_REVIEWERS.md).
+
+1.5.4 adds no permission. One change, in content/ui.js (ensureMounted): in a plain text message (the compose window's <body> has white-space: pre/pre-wrap), the underline layer is no longer put in a shadow root of <body>, which kept Thunderbird's Cut command from working; it goes after <body> instead, outside the text that is sent. HTML messages are unchanged.
+
+Build: download https://github.com/BenjiBurn/FreeCorrector/archive/refs/tags/v1.5.4.zip, run "node scripts/build.js thunderbird" (Node.js 18+, no dependencies), output in dist/freecorrector-1.5.4-thunderbird.zip.
+
+To test: set the account to compose in plain text (Account Settings > Composition & Addressing, uncheck "Compose messages in HTML format"), write a new message with "Ils peut venir demain." in its body: "peut" is underlined; select a word and press Ctrl+X: it is cut.
+```
+
+**Détail des changements** (pour nous) :
+
+- Thunderbird, message en texte brut : Couper (Ctrl+X, Édition > Couper, menu contextuel) ne faisait plus rien dès que FreeCorrector s'était activé dans la fenêtre, et ça restait après la désactivation. Le calque des soulignements n'est plus mis dans un shadow root du `<body>` en texte brut, mais après le `<body>` (seul le texte du corps est envoyé). Signalé sur GitHub (#3).
+
 ## 1.5.3
 
 1.5.3 : corrections suite aux signalements. Firefox, Chrome et Thunderbird.
