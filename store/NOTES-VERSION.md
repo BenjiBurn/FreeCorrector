@@ -1,8 +1,38 @@
 # Notes de version à coller dans les stores
 
-## 1.5.3 (prochaine version, pas encore publiée)
+## 1.5.3
 
-Brouillon, à compléter jusqu’à la sortie (numéro à confirmer).
+1.5.3 : corrections suite aux signalements. Firefox, Chrome et Thunderbird.
+
+**Français, Firefox et Thunderbird** (« Notes de version » ; Thunderbird : à coller à la main ; Chrome : rien à saisir) :
+
+```text
+• Moins de fausses alertes, grâce à vos signalements : « faire cela » (plus de « celer »), « faut » familier pour « il faut », « je suis plutôt tisane »…
+• Mieux détecté : un E majuscule sans accent au milieu de la phrase (« l’Education nationale » → « l’Éducation nationale »).
+Merci pour vos signalements !
+```
+
+**English** (Firefox and Thunderbird if an English field is offered):
+
+```text
+• Fewer false alarms in French, thanks to your reports.
+• Better detection of a missing accent on a capital E in French ("l’Education nationale" → "l’Éducation nationale").
+Thank you for your reports!
+```
+
+**Notes aux testeurs** (Firefox et Thunderbird, en anglais) :
+
+```text
+No account or login is needed. Everything runs locally (CSP connect-src 'self'): no network requests, no data collected, no remote code. Our own code is neither minified nor bundled; the engines in vendor/ are unmodified copies of Grammalecte 2.3.0 and harper.js 2.10.0 (see NOTE_FOR_REVIEWERS.md).
+
+1.5.3 adds no permission and changes no interface code: only French rules, in engine/rules.js and engine/grammalecte-worker.js.
+
+Build: download https://github.com/BenjiBurn/FreeCorrector/archive/refs/tags/v1.5.3.zip, run "node scripts/build.js firefox" (or "thunderbird"; Node.js 18+, no dependencies), output in dist/freecorrector-1.5.3-firefox.zip (or -thunderbird.zip).
+
+To test: type "Ils peut venir demain." in any text field (in Thunderbird: in the body of a new message) and click "peut".
+```
+
+**Détail des changements** (pour nous) :
 
 - « Les baguettes de porte faut se les installer soi-même » : le « faut » familier (pour « il faut » ; aussi « fallait », « faudra », « faudrait ») n’est plus accordé avec le nom d’avant (« faillent ») ; « ils faut » reste corrigé en « il faut » ; signalé par un utilisateur.
 - « Faire cela en présentiel » : « cela » (le pronom) n’est plus pris pour le verbe « celer » après « faire », « voir », « falloir »… ; signalé par un utilisateur.
