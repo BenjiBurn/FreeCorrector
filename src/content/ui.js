@@ -83,7 +83,13 @@ class FcUi {
     // all of it is sent, even what follows <body>. Shadow trees are left out:
     // there the layer goes in a shadow root of <body>, whose <slot> shows the
     // message itself.
-    if (FC_COMPOSE_WINDOW && document.body) {
+    // Except in a plain text message (Thunderbird puts white-space: pre-wrap,
+    // or pre, on its <body>; an HTML message has no such style): there a
+    // shadow root on <body> breaks Cut (Ctrl+X, Edit > Cut do nothing,
+    // Thunderbird 153, GitHub #3), and only the text of <body> is sent, so the
+    // layer goes after <body> as on a web page.
+    const plainText = FC_COMPOSE_WINDOW && /^pre/.test(document.body?.style.whiteSpace || "");
+    if (FC_COMPOSE_WINDOW && document.body && !plainText) {
       try {
         if (this.bodyShadow?.host !== document.body) {
           this.bodyShadow = document.body.attachShadow({ mode: "open" });
