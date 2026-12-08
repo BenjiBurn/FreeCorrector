@@ -629,7 +629,9 @@ function checkParagraph(paragraph) {
     if (/doublon/.test(m.ruleId) && /^là(\s+là)+$/i.test(m.word)) continue;
     // Next to a word blanked as code or a name ("intervenir à VivaTech sur…" reads
     // "à      sur"): the rule judged a gap, not the sentence.
-    if (/^(conf_|g2__conf_)/.test(m.ruleId) && (/^\s\s{3,}/.test(paragraph.slice(err.nEnd)) || /\s{3,}\s$/.test(paragraph.slice(0, err.nStart)))) continue;
+    // Not a gap before "a" + infinitive: whatever the blanked word, "a" there is
+    // "à" ("qui aident FreeCorrector a s'améliorer").
+    if (/^(conf_|g2__conf_)/.test(m.ruleId) && (/^\s\s{3,}/.test(paragraph.slice(err.nEnd)) || (!/conf_à_a_infinitif/.test(m.ruleId) && /\s{3,}\s$/.test(paragraph.slice(0, err.nStart))))) continue;
     // "Pour 7 €, tarif plancher (hors promo), …": "plancher" is the noun in apposition
     // ("prix plancher", "taux plancher"), not an infinitive for "planché".
     if (/conf_start_nom_ppas/.test(m.ruleId) && /^plancher$/i.test(m.word)) continue;

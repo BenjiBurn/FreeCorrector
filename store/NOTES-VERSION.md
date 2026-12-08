@@ -1,5 +1,11 @@
 # Notes de version à coller dans les stores
 
+## 1.5.5 (prochaine version, pas encore publiée)
+
+**Détail des changements** (pour nous) :
+
+- « qui aident FreeCorrector a s'améliorer » : « a » → « à » n'était pas souligné après un nom en CamelCase (« FreeCorrector », « LibreOffice »), masqué comme du code. Signalement #63.
+
 ## 1.5.4
 
 1.5.4 : Thunderbird seulement (Firefox et Chrome restent en 1.5.3 : le changement ne s'exécute que dans la fenêtre de rédaction de Thunderbird).

@@ -409,4 +409,9 @@ module.exports = [
   ["Le joueur Eden Hazard est blessé.", null, null],
   ["Il dîne avec Elise et Etienne.", null, null],
   ["Le livre est paru chez Pearson Education en 2003.", null, null],
+  // Signalé depuis l'extension (1.5.2) : « qui aident FreeCorrector a s'améliorer » n'était pas souligné (un nom en CamelCase est masqué comme du code, et la règle « a » + infinitif était écartée à côté d'un masque).
+  ["Merci pour votre soutien et vos précieux signalements qui aident FreeCorrector a s'améliorer constamment", "a", "à"],
+  ["Ce tutoriel aide LibreOffice a progresser.", "a", "à"],
+  ["FreeCorrector a corrigé la faute.", null, null],
+  ["Il a présenté le projet à VivaTech sur scène.", null, null],
 ];
