@@ -414,4 +414,10 @@ module.exports = [
   ["Ce tutoriel aide LibreOffice a progresser.", "a", "à"],
   ["FreeCorrector a corrigé la faute.", null, null],
   ["Il a présenté le projet à VivaTech sur scène.", null, null],
+  // Signalé depuis l'extension (1.5.3) : « comment le mettre en marche » proposait « maître » (« le » est le pronom devant l'infinitif).
+  ["Je ne savais réellement pas comment le mettre en marche, le bouton étant particulièrement difficile à repérer puisqu'il se trouve dissimulé derrière le radiateur.", null, null],
+  ["Il faut le mettre au frigo.", null, null],
+  ["Je vais leur mettre la pression.", null, null],
+  ["Tu peux le mettre sur la table ?", null, null],
+  ["Avec le mettre, on a bien travaillé.", "mettre", "maître"],
 ];

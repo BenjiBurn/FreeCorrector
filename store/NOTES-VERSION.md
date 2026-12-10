@@ -5,6 +5,7 @@
 **Détail des changements** (pour nous) :
 
 - « qui aident FreeCorrector a s'améliorer » : « a » → « à » n'était pas souligné après un nom en CamelCase (« FreeCorrector », « LibreOffice »), masqué comme du code. Signalement #63.
+- « comment le mettre en marche » : « mettre » n'est plus souligné en « maître » quand « le » ou « leur » est le pronom devant l'infinitif (« il faut le mettre », « leur mettre la pression »). Signalement #65.
 
 ## 1.5.4
 

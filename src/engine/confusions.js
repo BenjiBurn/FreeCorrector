@@ -157,7 +157,10 @@ const FC_REAL_WORD_CONFUSIONS = [
   // mètre / maître / mettre
   ["maîtres", "mètres", (c) => FC_NUMBER.test(c.l1) || /^(carrés|cubes|de haut|de long|de large|de profondeur|plus loin)/.test(c.right)],
   ["maître", "mètre", (c) => /^(un|1)$/.test(c.l1) && /^(carré|cube|de haut|de long|de large|plus loin|quatre-vingts)/.test(c.right)],
-  ["mettre", "maître", (c) => /^(le|un|mon|ton|son|notre|votre|leur|du|au|petit)$/.test(c.l1)],
+  // ("comment le mettre en marche", "pour leur mettre la pression": "le" / "leur" are pronouns there.)
+  ["mettre", "maître", (c) => /^(le|un|mon|ton|son|notre|votre|leur|du|au|petit)$/.test(c.l1) &&
+    !(/^(le|leur)$/.test(c.l1) && (/^(pour|de|d’|à|sans|par|pas|plus|jamais|rien|ne|n’|comment|où|quoi|pourquoi|faut|fallait|faudra|faudrait)$/.test(c.l2) ||
+      (c.l2 && !FC_ETRE.test(c.l2) && c.l2 !== "c’" && c.morph(c.l2).some((m) => /:V/.test(m)))))],
   // cuire / cuir
   ["cuir", "cuire", (c) => /^(faire|fait|laisser|laisse|faut|pour|bien)$/.test(c.l1) || /^(les|le|la|des|du|pendant|à|au)$/.test(c.r1) && !/^(en|de|du|le|un|ce|mon|ton|son|veste|sac|canapé)$/.test(c.l1)],
   // air / aire / ère
