@@ -673,6 +673,13 @@ function checkParagraph(paragraph) {
         if (lead && /^(offres?|formats?|prix|tarifs?|coffrets?|packs?|kits?|lots?|box|séances?|cours|vols?|abonnements?|formules?|visites?|ateliers?|menus?|forfaits?|essais?|versions?|stages?|sessions?|journées?|soirées?|balades?|parcours|circuits?|baptêmes?|colis|cadeaux?|invités?|invitées?|fêtes?|effets?|sacs?|boîtes?|pochettes?|œufs?|paniers?|sachets?|tailles?|cartes?|paquets?|bons?|codes?)$/i.test(lead)) continue;
       }
     }
+    // "sans savoir toute la portée politique", "il ne sait pas la durée": a noun agreeing with
+    // its determiner, not a participle for an infinitive ("elle sait la mangée" stays underlined).
+    if (/infi_savoir/.test(m.ruleId)) {
+      const det = /(^|[^\p{L}])(la|le|les|l['’])\s*$/iu.exec(paragraph.slice(Math.max(0, err.nStart - 10), err.nStart))?.[2].toLowerCase();
+      const want = det === "la" ? /:N[^/]*?:[fe]:[si]/ : det === "le" ? /:N[^/]*?:[me]:[si]/ : det === "les" ? /:N[^/]*?:[mfe]:[pi]/ : /:N[^/]*?:[mfe]:[si]/;
+      if (det && spellChecker.getMorph(m.word.toLowerCase()).some((x) => want.test(x))) continue;
+    }
     // "pour ça n’a pas fonctionné": after "n’", "a" is the verb ("n’à" does not exist).
     if (/conf_à_a/.test(m.ruleId) && /^a$/i.test(m.word) && /(^|[^\p{L}])n['’]$/iu.test(paragraph.slice(0, err.nStart))) continue;
     // "j'ai deux extensions d'activées", "il y en a trois de cassés": the familiar "avoir

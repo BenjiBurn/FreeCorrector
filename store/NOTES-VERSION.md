@@ -6,6 +6,7 @@
 
 - « qui aident FreeCorrector a s'améliorer » : « a » → « à » n'était pas souligné après un nom en CamelCase (« FreeCorrector », « LibreOffice »), masqué comme du code. Signalement #63.
 - « comment le mettre en marche » : « mettre » n'est plus souligné en « maître » quand « le » ou « leur » est le pronom devant l'infinitif (« il faut le mettre », « leur mettre la pression »). Signalement #65.
+- « sans savoir toute la portée politique » : « portée » n'est plus souligné en « porter » après « savoir » quand c'est un nom qui s'accorde avec son déterminant (« il ne sait pas la durée », « l'entrée ») ; « elle sait la mangée » reste souligné. Signalement #67.
 
 ## 1.5.4
 

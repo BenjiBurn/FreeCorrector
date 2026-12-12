@@ -420,4 +420,9 @@ module.exports = [
   ["Je vais leur mettre la pression.", null, null],
   ["Tu peux le mettre sur la table ?", null, null],
   ["Avec le mettre, on a bien travaillé.", "mettre", "maître"],
+  // Signalé depuis l'extension (1.5.3) : « sans savoir toute la portée » proposait « porter » (« la portée » est le nom, pas un participe).
+  ["J'ai vraiment été attiré par le côté enquête sans savoir toute la portée politique, critique et historique.", null, null],
+  ["Il ne sait pas la durée du voyage.", null, null],
+  ["Il sait l'entrée du parc par cœur.", null, null],
+  ["Elle sait la mangée sans problème.", "mangée", "manger"],
 ];
