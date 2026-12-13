@@ -1,4 +1,4 @@
-# Note for reviewers — FreeCorrector 1.5.4
+# Note for reviewers — FreeCorrector 1.5.5
 
 FreeCorrector is a free, open-source (GPL-3.0) spelling and grammar checker for French and
 English. All checking happens locally in the browser: the extension makes **no network
@@ -18,9 +18,9 @@ To rebuild from the source archive (Node.js 18 or later, no dependencies to inst
 
 ```sh
 node scripts/build.js firefox
-# -> dist/firefox/ and dist/freecorrector-1.5.4-firefox.zip
+# -> dist/firefox/ and dist/freecorrector-1.5.5-firefox.zip
 node scripts/build.js thunderbird
-# -> dist/thunderbird/ and dist/freecorrector-1.5.4-thunderbird.zip
+# -> dist/thunderbird/ and dist/freecorrector-1.5.5-thunderbird.zip
 ```
 
 ## Third-party code (unmodified copies)
@@ -140,10 +140,14 @@ different manifest, written by `scripts/build.js`:
   `contextMenus`, no `activeTab`. `compose_action` repeats the toolbar button in the compose
   window.
 - In the compose window, the whole document is the message: Thunderbird sends everything in it,
-  even what comes after `<body>`. Our layer therefore goes in a shadow root attached to `<body>`
-  (with a `<slot>` that shows the message itself). Shadow trees are never serialized, so the sent
-  message and the drafts contain only what the user wrote. The quoted message of a reply, its
-  "X wrote:" line and the signature are not checked.
+  even what comes after `<body>`. In an HTML message, nothing of ours stays in the document: the
+  underlines are drawn with the CSS Custom Highlight API (`CSS.highlights`, with a constructed
+  stylesheet in `document.adoptedStyleSheets`), which adds no node; the number of mistakes is
+  shown on the compose window's button (`composeAction.setBadgeText`), whose popup opens the list
+  of mistakes; the suggestion card and the list are in the document only while they are open, and
+  `compose.onBeforeSend` closes them before the message is sent. In a plain text message, only the
+  text of `<body>` is sent: the layer goes after `<body>`, as on a web page. The quoted message of
+  a reply, its "X wrote:" line and the signature are not checked.
 
 ## Testing
 

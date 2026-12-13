@@ -1,6 +1,36 @@
 # Notes de version à coller dans les stores
 
-## 1.5.5 (prochaine version, pas encore publiée)
+## 1.5.5
+
+1.5.5 : Thunderbird seulement. Firefox et Chrome restent en 1.5.3 ; les trois corrections du moteur ci-dessous partiront chez eux avec leur prochaine version.
+
+**Français, Thunderbird** (« Notes de version », à coller à la main) :
+
+```text
+• Corrigé : dans un message HTML, Couper (Ctrl+X) et Supprimer ne faisaient rien sur une sélection de plusieurs paragraphes quand FreeCorrector était actif. Merci pour le signalement !
+• Le nombre de fautes s'affiche maintenant sur le bouton FreeCorrector de la fenêtre de rédaction ; son menu ouvre la liste des fautes.
+• Quelques fausses alertes en moins en français, et une faute de plus détectée (« qui aident FreeCorrector a s'améliorer »).
+```
+
+**English** (Thunderbird):
+
+```text
+• Fixed: in an HTML message, Cut (Ctrl+X) and Delete did nothing on a selection spanning several paragraphs while FreeCorrector was on. Thanks for the report!
+• The number of mistakes is now shown on the FreeCorrector button of the compose window; its menu opens the list of mistakes.
+• A few fewer false alarms in French, and one more mistake caught.
+```
+
+**Notes aux testeurs** (Thunderbird, en anglais) :
+
+```text
+No account or login is needed. Everything runs locally (CSP connect-src 'self'): no network requests, no data collected, no remote code. Our own code is neither minified nor bundled; the engines in vendor/ are unmodified copies of Grammalecte 2.3.0 and harper.js 2.10.0 (see NOTE_FOR_REVIEWERS.md).
+
+1.5.5 adds no permission. In an HTML message, the layer is no longer put in a shadow root of <body>, which kept Thunderbird's editor from cutting or deleting a selection across paragraphs. Nothing of ours stays in the message document now: the underlines use the CSS Custom Highlight API (content/ui.js, content/rich-field.js), the number of mistakes is shown with composeAction.setBadgeText (thunderbird/compose.js), the suggestion card is in the document only while it is open, and compose.onBeforeSend closes it before sending. Plain text messages are unchanged. Also three fixes to the French rules (engine/grammalecte-worker.js, engine/confusions.js).
+
+Build: download https://github.com/BenjiBurn/FreeCorrector/archive/refs/tags/v1.5.5.zip, run "node scripts/build.js thunderbird" (Node.js 18+, no dependencies), output in dist/freecorrector-1.5.5-thunderbird.zip.
+
+To test: write a new HTML message with two paragraphs, the first being "Ils peut venir demain.": "peut" is underlined and the FreeCorrector button of the compose window shows a count; select from the first paragraph into the second and press Ctrl+X or Delete: the text is removed.
+```
 
 **Détail des changements** (pour nous) :
 
