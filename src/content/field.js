@@ -284,6 +284,11 @@ class FcFieldBase {
       badge.append(fcCheckIcon());
       badge.title = fcT("badgeOk");
     }
+    // An HTML message in Thunderbird: the counter is on the window's button (ui.js).
+    if (this.ui.detached) {
+      badge.hidden = true;
+      this.ui.showCount(this);
+    }
   }
 
   // ---------- Checking ----------

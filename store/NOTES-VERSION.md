@@ -7,6 +7,7 @@
 - « qui aident FreeCorrector a s'améliorer » : « a » → « à » n'était pas souligné après un nom en CamelCase (« FreeCorrector », « LibreOffice »), masqué comme du code. Signalement #63.
 - « comment le mettre en marche » : « mettre » n'est plus souligné en « maître » quand « le » ou « leur » est le pronom devant l'infinitif (« il faut le mettre », « leur mettre la pression »). Signalement #65.
 - « sans savoir toute la portée politique » : « portée » n'est plus souligné en « porter » après « savoir » quand c'est un nom qui s'accorde avec son déterminant (« il ne sait pas la durée », « l'entrée ») ; « elle sait la mangée » reste souligné. Signalement #67.
+- Thunderbird, message HTML : Couper et Supprimer ne faisaient rien sur une sélection de plusieurs paragraphes (GitHub #3, suite). Le calque n'est plus dans un shadow root du `<body>` : les soulignements passent par l'API CSS Custom Highlight (rien dans le document), le compteur est sur le bouton FreeCorrector de la fenêtre de rédaction (la liste des fautes s'ouvre depuis son popup), et la carte de suggestions n'est dans le document que tant qu'elle est ouverte (fermée avant l'envoi, `compose.onBeforeSend`). Texte brut inchangé. Testé dans Thunderbird 153.9 : une ligne, Maj+Entrée, deux paragraphes, Ctrl+X et Suppr ; rien de FreeCorrector dans le HTML envoyé.
 
 ## 1.5.4
 

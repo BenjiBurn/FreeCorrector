@@ -169,6 +169,7 @@
   "wlcHelpTitle": { "message": "Aidez-nous à améliorer FreeCorrector" },
   "wlcHelpText": { "message": "Une correction vous semble fausse ? Cliquez sur « Signaler » dans la bulle. Vous voyez exactement ce qui est envoyé, et rien ne part sans votre accord. Chaque signalement sert à corriger le correcteur." },
   "popupConjugate": { "message": "Conjuguer un verbe" },
+  "popupErrorList": { "message": "Voir la liste des fautes" },
   "tabsLabel": { "message": "Outils" },
   "tabEditor": { "message": "Correcteur" },
   "tabConjugator": { "message": "Conjugueur" },

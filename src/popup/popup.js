@@ -58,6 +58,19 @@ function fcReviewUrl() {
     render();
   });
 
+  // Thunderbird's compose window: the list of the message's mistakes (an HTML
+  // message has no counter badge in it, content/ui.js).
+  const listButton = document.getElementById("open-list");
+  listButton.hidden = tab?.type !== "messageCompose";
+  listButton.addEventListener("click", async () => {
+    try {
+      await fcApi.tabs.sendMessage(tab.id, { type: "composeOpenList" });
+    } catch {
+      // No checker in that window (turned off).
+    }
+    window.close();
+  });
+
   document.getElementById("open-editor").addEventListener("click", () => {
     fcApi.tabs.create({ url: fcApi.runtime.getURL("editor/editor.html") });
     window.close();

@@ -204,11 +204,19 @@ class FcRichField extends FcFieldBase {
   renderMarks() {
     for (const mark of this.marks) for (const box of mark.boxes) box.remove();
     this.marks = this.matches.map((m, index) => ({ index, match: m, boxes: [] }));
+    // An HTML message in Thunderbird: CSS highlights of the words (ui.js), whose
+    // ranges follow the text as it changes until the next check.
+    if (this.ui.detached) {
+      this.syncSegments();
+      for (const mark of this.marks) mark.range = this.rangeAt(mark.match.offset, mark.match.length);
+      this.ui.paintHighlights();
+    }
     this.stale = true;
     this.ui.schedule();
   }
 
   layout(hostRect) {
+    if (this.ui.detached) return this.layoutDetached();
     const el = this.el;
     const r = el.getBoundingClientRect();
     const clip = this.shownIn(r);
@@ -261,6 +269,17 @@ class FcRichField extends FcFieldBase {
     this.placeBadge(area, hostRect, r.height < FC_BADGE_SIZE + 12, r);
   }
 
+  // The highlights draw themselves: only where the words are, for clicks (matchAt).
+  layoutDetached() {
+    const r = this.el.getBoundingClientRect();
+    this.syncSegments();
+    const scroll = `${this.el.scrollLeft},${this.el.scrollTop}`;
+    if (scroll !== this.scroll || (!this.stale && this.marksMoved(r))) this.stale = true;
+    this.scroll = scroll;
+    if (!this.takeStale()) return;
+    for (const mark of this.marks) mark.rects = this.markRects(mark, r);
+  }
+
   // Where the words of a mark are drawn, from the corner of the editor (at `r`).
   markRects(mark, r) {
     const range = this.rangeAt(mark.match.offset, mark.match.length);
@@ -305,6 +324,7 @@ class FcRichField extends FcFieldBase {
     if (!mark) return;
     mark.active = on;
     for (const box of mark.boxes) box.classList.toggle("fc-active", on);
+    if (this.ui.detached) this.ui.paintHighlights();
   }
 
   // ---------- Editing ----------

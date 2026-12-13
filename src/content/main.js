@@ -132,6 +132,20 @@
       tellState();
       return;
     }
+    // Thunderbird, before sending: nothing of ours in the message (ui.js, detached).
+    if (msg?.type === "composeBeforeSend") {
+      ui?.closeCard();
+      ui?.closePanel();
+      sendResponse(true);
+      return false;
+    }
+    // Thunderbird: the list of mistakes, asked from the window's button (popup.js).
+    if (msg?.type === "composeOpenList") {
+      const field = ui && [...ui.fields].find((f) => f.el === document.body);
+      if (field && ui.panel?.field !== field) ui.togglePanel(field);
+      sendResponse(!!field);
+      return false;
+    }
     if (msg?.type !== "fixAll" || !document.hasFocus() || !ui) return;
     const field = [...ui.fields].find((f) => f.isFocused());
     field?.fixAll();

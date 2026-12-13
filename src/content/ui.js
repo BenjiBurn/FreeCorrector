@@ -1,5 +1,5 @@
 /* exported FcUi, FC_COMPOSE_WINDOW */
-/* global FC_CSS, fcApi, fcGetSettings, fcSetSettings, fcRuleKey, fcT, fcPlural, fcUiLang, fcWarmup, fcIsExtension */
+/* global FC_CSS, fcApi, fcGetSettings, fcSetSettings, fcRuleKey, fcT, fcPlural, fcUiLang, fcWarmup, fcIsExtension, fcErrorText */
 
 // Owns FreeCorrector's single shadow root on the page: the per-field layers,
 // the suggestion card and the error-list panel.
@@ -7,6 +7,12 @@
 const FC_MAX_CARD_SUGGESTIONS = 5;
 const FC_CATEGORY_KEY = { spelling: "catSpelling", grammar: "catGrammar", style: "catStyle", typo: "catTypo" };
 const FC_COMPOSE_WINDOW = location.href.startsWith("about:blank?compose");
+
+// Underlines drawn with the CSS Custom Highlight API (see FcUi.detached).
+const FC_HIGHLIGHT_COLORS = { spelling: "229, 72, 77", grammar: "245, 165, 36", style: "59, 130, 246" };
+const FC_HIGHLIGHT_CSS = Object.entries(FC_HIGHLIGHT_COLORS).map(([name, rgb]) =>
+  `::highlight(fc-${name}) { text-decoration: underline 2px rgb(${rgb}); text-underline-offset: 3px; text-decoration-skip-ink: none; }\n` +
+  `::highlight(fc-active-${name}) { background-color: rgba(${rgb}, ${name === "grammar" ? 0.22 : 0.18}); }`).join("\n");
 
 // "Orthographe", or "Grammaire · anglais" when the text is not in the interface language.
 function fcMatchLabel(match) {
@@ -36,6 +42,32 @@ class FcUi {
     this.layer = document.createElement("div");
     this.layer.className = "fc-layer";
     shadow.append(style, this.layer);
+
+    // Thunderbird's compose window, an HTML message: the whole document is the
+    // message, and all of it is sent (Thunderbird serializes the document, even
+    // what follows <body>). Nothing of ours may stay in it, and a shadow root on
+    // <body> (the layer's place up to 1.5.4) breaks the editor: Cut and Delete
+    // across two paragraphs do nothing (GitHub #3). So the underlines are drawn
+    // with the CSS Custom Highlight API (nothing in the document), the counter is
+    // on the compose window's FreeCorrector button, and the layer is in the
+    // document only while the card or the list is open (closed before sending:
+    // thunderbird/compose.js).
+    // A plain text message (Thunderbird puts white-space: pre-wrap, or pre, on its
+    // <body>) sends only the text of <body>: the layer goes after <body>, as on a web page.
+    this.detached = FC_COMPOSE_WINDOW && !!document.body && !/^pre/.test(document.body.style.whiteSpace || "") &&
+      typeof CSS !== "undefined" && !!CSS.highlights && typeof Highlight === "function";
+    if (this.detached) {
+      // A draft saved while the card was open (then reopened).
+      for (const el of document.querySelectorAll("freecorrector-root")) el.remove();
+      try {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(FC_HIGHLIGHT_CSS);
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+      } catch (err) {
+        console.error("[FreeCorrector]", err);
+      }
+      this.count = "";
+    }
 
     // The theme chosen in the options ("auto": the system's, see styles.js).
     const theme = (value) => {
@@ -78,30 +110,55 @@ class FcUi {
   }
 
   ensureMounted() {
-    if (this.host.isConnected) return;
-    // Thunderbird's compose window: the whole document is the message, and
-    // all of it is sent, even what follows <body>. Shadow trees are left out:
-    // there the layer goes in a shadow root of <body>, whose <slot> shows the
-    // message itself.
-    // Except in a plain text message (Thunderbird puts white-space: pre-wrap,
-    // or pre, on its <body>; an HTML message has no such style): there a
-    // shadow root on <body> breaks Cut (Ctrl+X, Edit > Cut do nothing,
-    // Thunderbird 153, GitHub #3), and only the text of <body> is sent, so the
-    // layer goes after <body> as on a web page.
-    const plainText = FC_COMPOSE_WINDOW && /^pre/.test(document.body?.style.whiteSpace || "");
-    if (FC_COMPOSE_WINDOW && document.body && !plainText) {
-      try {
-        if (this.bodyShadow?.host !== document.body) {
-          this.bodyShadow = document.body.attachShadow({ mode: "open" });
-          this.bodyShadow.append(document.createElement("slot"));
-        }
-        this.bodyShadow.append(this.host);
-        return;
-      } catch {
-        // <body> already has a shadow root: mount as on a web page.
+    // (An HTML message in Thunderbird: only while the card or the list is open.)
+    const wanted = !this.detached || !!(this.card || this.panel);
+    if (wanted && !this.host.isConnected) document.documentElement.append(this.host);
+    else if (!wanted && this.host.isConnected) this.host.remove();
+  }
+
+  // ---------- Thunderbird, HTML message (detached) ----------
+
+  // The underlines of every field, as CSS highlights.
+  paintHighlights() {
+    const groups = {};
+    for (const name of Object.keys(FC_HIGHLIGHT_COLORS)) {
+      groups[name] = [];
+      groups[`active-${name}`] = [];
+    }
+    for (const field of this.fields) {
+      for (const mark of field.marks ?? []) {
+        if (!mark.range) continue;
+        const name = mark.match.category === "spelling" ? "spelling" : mark.match.category === "grammar" ? "grammar" : "style";
+        groups[name].push(mark.range);
+        if (mark.active) groups[`active-${name}`].push(mark.range);
       }
     }
-    document.documentElement.append(this.host);
+    try {
+      for (const [name, ranges] of Object.entries(groups)) CSS.highlights.set(`fc-${name}`, new Highlight(...ranges));
+    } catch (err) {
+      console.error("[FreeCorrector]", err);
+    }
+  }
+
+  // The counter of `field`, on the compose window's button (thunderbird/compose.js).
+  showCount(field) {
+    let text = "", color = "", title = "FreeCorrector";
+    const n = field.matches.length;
+    if (field.state === "checking") return;
+    if (field.state === "error") {
+      text = "!";
+      color = "#6b7280";
+      title = `FreeCorrector : ${fcErrorText(field.error)}`;
+    } else if (n > 0) {
+      text = n > 99 ? "99+" : String(n);
+      const minor = !field.matches.some((m) => m.category === "spelling" || m.category === "grammar");
+      color = `rgb(${minor ? FC_HIGHLIGHT_COLORS.grammar : FC_HIGHLIGHT_COLORS.spelling})`;
+      title = `FreeCorrector : ${fcPlural("badgeProblems", n)}`;
+    }
+    const key = `${text}|${color}|${title}`;
+    if (key === this.count) return;
+    this.count = key;
+    Promise.resolve(fcApi.runtime.sendMessage({ type: "composeBadge", text, color, title })).catch(() => {});
   }
 
   // ---------- Fields ----------
@@ -118,6 +175,10 @@ class FcUi {
     field.destroy();
     this.fields.delete(field);
     this.onFieldRemoved?.(field);
+    if (this.detached) {
+      this.paintHighlights();
+      if (!this.fields.size) this.showCount({ matches: [], state: "done" });
+    }
   }
 
   removeAll() {
@@ -238,6 +299,7 @@ class FcUi {
     el.append(this.buildMatchBody(field, match, () => this.closeCard()));
     this.layer.append(el);
     this.card = { field, index, el };
+    this.ensureMounted();
     this.positionCard(this.host.getBoundingClientRect());
   }
 
@@ -246,6 +308,7 @@ class FcUi {
     this.card.field.setActive(this.card.index, false);
     this.card.el.remove();
     this.card = null;
+    this.ensureMounted();
   }
 
   positionCard(hostRect) {
@@ -264,6 +327,7 @@ class FcUi {
     el.addEventListener("mousedown", (e) => e.preventDefault());
     this.layer.append(el);
     this.panel = { field, el };
+    this.ensureMounted();
     this.renderPanel();
     field.renderBadge();
   }
@@ -273,6 +337,7 @@ class FcUi {
     const { field, el } = this.panel;
     el.remove();
     this.panel = null;
+    this.ensureMounted();
     field.renderBadge();
   }
 
@@ -304,7 +369,11 @@ class FcUi {
 
   positionPanel(hostRect) {
     const { field, el } = this.panel;
-    const rect = field.badge.getBoundingClientRect();
+    // Thunderbird, the list opened from the window's button: at the top right of
+    // the message (an HTML message has no badge, a plain text one may hide it).
+    const x = window.innerWidth - 8;
+    let rect = field.badge.getBoundingClientRect();
+    if (this.detached || (FC_COMPOSE_WINDOW && !rect.width)) rect = { left: x, right: x, top: 0, bottom: 2, width: 1 };
     if (!rect.width) return this.closePanel();
     fcPlace(el, rect, hostRect, { alignRight: true });
   }

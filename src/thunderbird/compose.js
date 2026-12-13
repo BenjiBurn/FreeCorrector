@@ -22,4 +22,25 @@
       api.scripting.executeScript({ target: { tabId: tab.id }, files: FC_COMPOSE_SCRIPTS }).catch(() => {});
     }
   });
+
+  // An HTML message: the number of mistakes on the window's button, since
+  // nothing of ours may stay in the message (content/ui.js, detached).
+  api.runtime.onMessage.addListener((msg, sender) => {
+    const tabId = sender.tab?.id;
+    if (msg?.type !== "composeBadge" || tabId === undefined || !api.composeAction) return;
+    api.composeAction.setBadgeText({ tabId, text: msg.text }).catch(() => {});
+    if (msg.color) api.composeAction.setBadgeBackgroundColor({ tabId, color: msg.color }).catch(() => {});
+    api.composeAction.setTitle({ tabId, title: msg.title }).catch(() => {});
+  });
+
+  // Before sending, the suggestion card or the list is closed: the message is
+  // the whole document, and they are in it while open. (Thunderbird waits for
+  // this listener.)
+  api.compose?.onBeforeSend?.addListener(async (tab) => {
+    try {
+      await api.tabs.sendMessage(tab.id, { type: "composeBeforeSend" });
+    } catch {
+      // No checker in that window.
+    }
+  });
 })();
