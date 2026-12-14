@@ -517,6 +517,8 @@ function checkParagraph(paragraph) {
     if (/[\p{L}\p{M}]/u.test(paragraph[token.nEnd] ?? "") || /[\p{L}\p{M}]/u.test(paragraph[token.nStart - 1] ?? "")) continue;
     // "dispo", "resto", "mdr": informal on purpose.
     if (self.FC_INFORMAL_WORDS.has(word.toLowerCase())) continue;
+    // "une ia générative": the acronym typed in lowercase. Not "il ia" for "il y a".
+    if (/^ia$/i.test(word) && !/(^|[^\p{L}])(il|elle|on|ils|elles)\s+$/iu.test(paragraph.slice(Math.max(0, token.nStart - 8), token.nStart))) continue;
     if (insideEnglishQuote(paragraph, token.nStart)) continue;
     // English among English words ("AI-driven technocracy": the last part decides for a
     // compound), and English words in -ing on their own ("le passing", "le dribbling").

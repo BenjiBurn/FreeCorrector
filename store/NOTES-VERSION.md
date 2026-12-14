@@ -5,6 +5,7 @@
 **Détail des changements** (pour nous) :
 
 - « des ejux » proposait « eux » sans même proposer « jeux » : les mots dont les deux premières lettres sont inversées sont maintenant cherchés, et deux lettres voisines inversées coûtent moins cher dans le classement (« pirs » → « pris » avant « pire »). Signalement #68.
+- « une ia très puissante » : « ia » (le sigle « IA » tapé en minuscules) n'est plus souligné en français ; « il ia » / « on ia » (pour « il y a », « on a ») le reste. Signalement #69.
 
 ## 1.5.5
 
