@@ -425,4 +425,11 @@ module.exports = [
   ["Il ne sait pas la durée du voyage.", null, null],
   ["Il sait l'entrée du parc par cœur.", null, null],
   ["Elle sait la mangée sans problème.", "mangée", "manger"],
+  // Signalé depuis l'extension (1.5.3) : « des ejux » proposait « eux » sans « jeux » (deux premières lettres inversées).
+  ["Claude est une IA très puissante, elle peut créer des ejux (ex : Minecraft).", "ejux", "jeux"],
+  ["Les ejunes sont partis tôt.", "ejunes", "jeunes"],
+  ["Il a pirs le train de nuit.", "pirs", "pris"],
+  ["Il aime les jeux vidéo.", null, null],
+  ["Ce sont eux qui ont gagné.", null, null],
+  ["Les jeunes jouent aux jeux de société.", null, null],
 ];

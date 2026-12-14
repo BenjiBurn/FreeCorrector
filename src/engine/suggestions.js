@@ -102,9 +102,12 @@ function fcFrequentNeighbours(spellChecker, word, limit = 3) {
     const stem = plain.slice(0, 5);
     // A silent "h" left out: "otel" -> "hôtel".
     const initials = FC_VOWEL_START.test(plain) ? [plain[0], "h"] : [plain[0]];
+    // The first two letters swapped: "ejux" -> "jeux".
+    if (plain[1] && !initials.includes(plain[1])) initials.push(plain[1]);
     for (const entry of initials.flatMap((i) => fcFrequentByInitial.get(i) ?? [])) {
       const { word: candidate, plain: p } = entry;
-      // Among the words in "h", only those where the h is all that was left out.
+      // Among the words in "h", only those where the h is all that was left out; among
+      // those in the second letter, only those that start with the two letters swapped.
       if (candidate === lower || p[0] !== plain[0] && p[1] !== plain[0]) continue;
       // Cheap filter on accent-free forms, exact typing cost on the survivors. Three
       // letters away for a word starting the same that sounds the same ("informatic").
@@ -213,7 +216,7 @@ function fcTypingDistance(a, b) {
       if (i > 1 && a[i - 1] === a[i - 2]) d[i][j] = Math.min(d[i][j], d[i - 1][j] + 0.5);
       if (j > 1 && b[j - 1] === b[j - 2]) d[i][j] = Math.min(d[i][j], d[i][j - 1] + 0.5);
       if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
-        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 0.8);
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 0.5);
       }
     }
   }

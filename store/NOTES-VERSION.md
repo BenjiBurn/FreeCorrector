@@ -1,5 +1,11 @@
 # Notes de version à coller dans les stores
 
+## 1.5.6 (prochaine version, pas encore publiée)
+
+**Détail des changements** (pour nous) :
+
+- « des ejux » proposait « eux » sans même proposer « jeux » : les mots dont les deux premières lettres sont inversées sont maintenant cherchés, et deux lettres voisines inversées coûtent moins cher dans le classement (« pirs » → « pris » avant « pire »). Signalement #68.
+
 ## 1.5.5
 
 1.5.5 : Thunderbird seulement. Firefox et Chrome restent en 1.5.3 ; les trois corrections du moteur ci-dessous partiront chez eux avec leur prochaine version.
