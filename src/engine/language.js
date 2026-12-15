@@ -3,7 +3,7 @@
 // background page and in the Chromium offscreen document alike.
 
 /* global fcApi */
-/* exported fcParagraphLanguages, fcSplitQuotes, fcSetLanguageLexicon, fcLexiconReady, FC_LANGUAGES */
+/* exported fcParagraphLanguages, fcInheritsLanguage, fcSplitQuotes, fcSetLanguageLexicon, fcLexiconReady, FC_LANGUAGES */
 
 const FC_LANGUAGES = ["fr", "en"];
 
@@ -148,18 +148,26 @@ function fcSplitQuotes(paragraph, paragraphLang) {
   return { lang: own, quotes: spans.filter(([, , lang]) => lang !== own).sort((x, y) => x[0] - y[0]) };
 }
 
+// The language a paragraph's scores decide on their own, or null (too short or mixed).
+function fcScoredLanguage(s) {
+  if (s.fr + s.en < 1) return null;
+  if (s.en > 1.5 * s.fr) return "en";
+  if (s.fr > 1.5 * s.en) return "fr";
+  return null;
+}
+
+// True when fcParagraphLanguages gives `paragraph` the language of its neighbours.
+function fcInheritsLanguage(paragraph) {
+  return fcScoredLanguage(fcLanguageScores(paragraph)) === null;
+}
+
 // One language per paragraph ("fr" or "en"). Paragraphs too short to tell
 // take the language of their neighbours, or of the whole text.
 function fcParagraphLanguages(paragraphs, fallback = "fr") {
   const scored = paragraphs.map(fcLanguageScores);
   const total = scored.reduce((t, s) => ({ fr: t.fr + s.fr, en: t.en + s.en }), { fr: 0, en: 0 });
   const overall = total.en > total.fr ? "en" : total.fr > 0 ? "fr" : fallback;
-  const langs = scored.map((s) => {
-    if (s.fr + s.en < 1) return null;
-    if (s.en > 1.5 * s.fr) return "en";
-    if (s.fr > 1.5 * s.en) return "fr";
-    return null;
-  });
+  const langs = scored.map(fcScoredLanguage);
   // Fill the undecided ones from the closest decided paragraph before them,
   // then after them, then the overall language.
   let last = null;
