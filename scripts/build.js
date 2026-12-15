@@ -58,7 +58,10 @@ const TARGETS = {
       out.background = {
         scripts: [...scripts.slice(0, -1), "thunderbird/scripts.js", "thunderbird/compose.js", scripts.at(-1)],
       };
-      out.compose_action = { ...m.action };
+      // The button's label stays "FreeCorrector": without default_label, Thunderbird
+      // shows the title, which content/ui.js sets to "3 problèmes détectés…" (the
+      // tooltip); the number is already on the badge.
+      out.compose_action = { ...m.action, default_label: "FreeCorrector" };
       out.browser_specific_settings = { gecko: m.browser_specific_settings.gecko };
       return out;
     },

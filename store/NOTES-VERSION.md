@@ -9,6 +9,8 @@
 - « les méthodes expositives » proposait « ex positives » : « expositif / expositive » (méthode où l'enseignant expose) n'est plus un mot inconnu. Signalement #72.
 - « quelqu'un a qui la refourguer » proposait « l'a refourgué » : c'est « a » qui est souligné, corrigé en « à » (« à qui » + infinitif), même après un pronom ou un mot inconnu. Signalement #70.
 - Un paragraphe d'un seul mot (titre, entrée de menu) prend la langue de ses voisins : « Outils » dans une page en anglais était vérifié en anglais et proposait « Out's ». Quand l'autre langue connaît le mot, le paragraphe est vérifié dans cette langue (« Outils : » garde aussi son espace avant les deux-points). Signalement #73.
+- Thunderbird : le correcteur intégré de Thunderbird soulignait les mêmes mots que nous (il ignore `spellcheck="false"` dans la fenêtre de rédaction, et cet attribut partait avec le message HTML : `<body spellcheck="false">`). L'attribut n'est plus posé ; à la place, ses dictionnaires sont désactivés une fois par fenêtre (`compose.setActiveDictionaries([])`) quand FreeCorrector s'attache au message. Les mots déjà là à l'ouverture (brouillon rouvert) gardent son soulignement jusqu'à ce qu'on les retouche ; choisir une langue dans la barre d'état le remet. GitHub #3 (Stéphane).
+- Thunderbird : le bouton de la fenêtre de rédaction garde le libellé « FreeCorrector » ; « X problèmes détectés : cliquer pour voir » n'est plus que l'infobulle (le nombre est sur le badge). GitHub #3.
 
 ## 1.5.5
 

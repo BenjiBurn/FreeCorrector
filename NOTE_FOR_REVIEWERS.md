@@ -138,7 +138,12 @@ different manifest, written by `scripts/build.js`:
   files.
 - Permissions: `compose` and `scripting` for the compose scripts, `menus` instead of
   `contextMenus`, no `activeTab`. `compose_action` repeats the toolbar button in the compose
-  window.
+  window (its `default_label` stays "FreeCorrector"; the title, shown as the tooltip, gives
+  the number of mistakes).
+- Thunderbird's own spell checker would underline the same words as ours, and it ignores
+  `spellcheck="false"` in the compose window. When our checker attaches to a message, the
+  background calls `compose.setActiveDictionaries(tabId, [])` once for that window. The user
+  can choose a language again from the status bar; we do not turn it off a second time.
 - In the compose window, the whole document is the message: Thunderbird sends everything in it,
   even what comes after `<body>`. In an HTML message, nothing of ours stays in the document: the
   underlines are drawn with the CSS Custom Highlight API (`CSS.highlights`, with a constructed

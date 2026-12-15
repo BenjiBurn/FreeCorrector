@@ -1,5 +1,5 @@
 /* exported FcFieldBase, FcTextField, FC_RULE_CAPITAL, FC_RULE_FINAL_PUNCT, fcWarmup */
-/* global fcApi, fcT, fcPlural, fcCountFixes */
+/* global fcApi, fcT, fcPlural, fcCountFixes, FC_COMPOSE_WINDOW */
 
 // A checker attached to one editable element. FcFieldBase holds what every
 // kind of field shares (checking, the counter badge, keeping underlines in
@@ -71,9 +71,16 @@ class FcFieldBase {
     this.listen(el, "keyup", this.onCaretMove);
     this.listen(el, "mouseup", this.onCaretMove);
 
-    // Our underlines replace the browser's, so avoid drawing both.
-    this.originalSpellcheck = el.getAttribute("spellcheck");
-    el.spellcheck = false;
+    // Our underlines replace the browser's, so avoid drawing both. Not with the
+    // attribute in Thunderbird's compose window: its spell checker ignores it there,
+    // and it would be sent with the message (<body spellcheck="false">); the
+    // background turns that checker off instead (thunderbird/compose.js).
+    if (FC_COMPOSE_WINDOW) {
+      Promise.resolve(fcApi.runtime.sendMessage({ type: "composeNativeSpellcheckOff" })).catch(() => {});
+    } else {
+      this.originalSpellcheck = el.getAttribute("spellcheck");
+      el.spellcheck = false;
+    }
 
     this.resizeObserver = new ResizeObserver(() => {
       this.stale = true;
@@ -105,7 +112,7 @@ class FcFieldBase {
     for (const [target, type, handler] of this.listeners ?? []) target.removeEventListener(type, handler);
     const el = this.el;
     if (this.originalSpellcheck === null) el.removeAttribute("spellcheck");
-    else el.setAttribute("spellcheck", this.originalSpellcheck);
+    else if (this.originalSpellcheck !== undefined) el.setAttribute("spellcheck", this.originalSpellcheck);
     this.root.remove();
   }
 

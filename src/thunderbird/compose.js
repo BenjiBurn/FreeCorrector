@@ -33,6 +33,20 @@
     api.composeAction.setTitle({ tabId, title: msg.title }).catch(() => {});
   });
 
+  // Thunderbird's own spell checker would underline the same words as ours (and
+  // ignores spellcheck="false" in the compose window). Once per window, when our
+  // checker attaches to the message, its dictionaries are turned off: words typed
+  // from then on are not underlined twice. Choosing a language again in the status
+  // bar brings it back, and we leave it so. (GitHub #3: "layout.spellcheckDefault".)
+  const nativeOff = new Set();
+  api.runtime.onMessage.addListener((msg, sender) => {
+    const tabId = sender.tab?.id;
+    if (msg?.type !== "composeNativeSpellcheckOff" || tabId === undefined || nativeOff.has(tabId)) return;
+    nativeOff.add(tabId);
+    api.compose?.setActiveDictionaries?.(tabId, []).catch(() => {});
+  });
+  api.tabs.onRemoved.addListener((tabId) => nativeOff.delete(tabId));
+
   // Before sending, the suggestion card or the list is closed: the message is
   // the whole document, and they are in it while open. (Thunderbird waits for
   // this listener.)
