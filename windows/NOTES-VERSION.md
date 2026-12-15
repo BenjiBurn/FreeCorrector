@@ -4,6 +4,28 @@
 dans le champ « Nouveautés de cette version » de la fiche, en français et en anglais
 (1500 caractères au maximum chacune).
 
+## 0.7.2
+
+0.7.2 : corrections suite aux signalements, avec les moteurs de l'extension 1.5.6 (signalements #63, #65, #67, #68, #70 à #74).
+
+**Français** :
+
+```text
+- Moins de fausses alertes, grâce à vos signalements : « andragogie », « les méthodes expositives », « comment le mettre en marche », « sans savoir toute la portée »…
+- Mieux détecté : « a » pour « à » (« quelqu'un a qui parler »), et « jeux » proposé en premier pour « ejux ».
+- Une ligne courte en français au milieu d'un texte en anglais (ou l'inverse) n'est plus vérifiée dans la mauvaise langue.
+Merci pour vos signalements !
+```
+
+**English** :
+
+```text
+- Fewer false alarms in French, thanks to your reports.
+- Better detection of "a" written for "à" in French, and better suggestions for two swapped letters ("ejux" → "jeux").
+- A short line in French inside an English text (or the other way round) is no longer checked in the wrong language.
+Thank you for your reports!
+```
+
 ## 0.7.1
 
 0.7.1 : corrections suite aux signalements, avec les moteurs de l'extension 1.5.3 ; la demande d'avis arrive après 30 corrections (au lieu de 100) et s'ouvre dans la fenêtre de notation de Windows.
