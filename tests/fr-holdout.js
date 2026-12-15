@@ -448,4 +448,10 @@ module.exports = [
   ["La méthode expositive convient aux grands groupes.", null, null],
   ["Un cours expositif suivi d'exercices.", null, null],
   ["Des exposés expositifs et des ateliers.", null, null],
+  // Signalé depuis l'extension (1.5.3) : « un @NHoonited a qui la refourguer » proposait « l'a refourgué » (la faute est « a » → « à »).
+  ["Je trouverais bien un @NHoonited a qui la refourguer !", "a", "à"],
+  ["Je trouverai bien quelqu'un a qui la donner.", "a", "à"],
+  ["Je trouverai bien quelqu'un à qui la refourguer.", null, null],
+  ["Ce qu'il a qui manque, c'est du temps.", null, null],
+  ["Elle a qui elle veut à ses côtés.", null, null],
 ];

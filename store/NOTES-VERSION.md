@@ -8,6 +8,7 @@
 - « une ia très puissante » : « ia » (le sigle « IA » tapé en minuscules) n'est plus souligné en français ; « il ia » / « on ia » (pour « il y a », « on a ») le reste. Signalement #69.
 - « andragogie » (la pédagogie pour adultes) et « andragogique » ne sont plus des mots inconnus. Signalement #71.
 - « les méthodes expositives » proposait « ex positives » : « expositif / expositive » (méthode où l'enseignant expose) n'est plus un mot inconnu. Signalement #72.
+- « quelqu'un a qui la refourguer » proposait « l'a refourgué » : c'est « a » qui est souligné, corrigé en « à » (« à qui » + infinitif), même après un pronom ou un mot inconnu. Signalement #70.
 
 ## 1.5.5
 

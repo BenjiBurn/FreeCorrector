@@ -455,6 +455,13 @@ function fcCustomRules(paragraph, spellChecker, existing) {
       add(t, "à", "Confusion probable : « à » (préposition) plutôt que « a » (verbe avoir).");
     }
 
+    // "Je trouverai bien quelqu’un a qui la refourguer" -> à (« avoir » is never followed by « qui » + infinitive)
+    if (t.lower === "a" && next?.lower === "qui" && prev && !FC_SUBJECTS.has(prevLower) && !/^(y|n’|ne)$/.test(prevLower)) {
+      let j = i + 2;
+      while (tokens[j] && /^(le|la|les|l’|lui|leur|me|m’|te|t’|se|s’|nous|vous|en|y)$/.test(tokens[j].lower) && j < i + 4) j++;
+      if (tokens[j] && fcHas(morph(tokens[j]), /:Y/)) add(t, "à", "Confusion probable : « à qui » + infinitif (« quelqu’un à qui parler »), pas le verbe « a ».");
+    }
+
     // "plein de monde a la fête" -> à (places and moments that follow "à la")
     // ("il y a la carte", "Paul a la carte": the verb, after "y" or a name.)
     if (t.lower === "a" && next && /^(la|l’)$/.test(next.lower) && next2 && !FC_SUBJECTS.has(prevLower) &&

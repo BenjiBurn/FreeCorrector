@@ -684,6 +684,8 @@ function checkParagraph(paragraph) {
     }
     // "pour ça n’a pas fonctionné": after "n’", "a" is the verb ("n’à" does not exist).
     if (/conf_à_a/.test(m.ruleId) && /^a$/i.test(m.word) && /(^|[^\p{L}])n['’]$/iu.test(paragraph.slice(0, err.nStart))) continue;
+    // "un ami a qui la refourguer": the slip is "a" -> à, not "la refourguer" -> l’a refourgué.
+    if (/infi_qui_la_vinf/.test(m.ruleId) && /(^|[^\p{L}])[aà]\s+qui\s+$/iu.test(paragraph.slice(0, err.nStart))) continue;
     // "j'ai deux extensions d'activées", "il y en a trois de cassés": the familiar "avoir
     // + noun + de + agreed participle", not "de" + infinitive ("elle vient de terminée").
     // Plural participles only, after a noun or a number: "ils ont fini de mangés" (a
