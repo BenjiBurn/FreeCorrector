@@ -73,6 +73,8 @@ self.FC_INFORMAL_WORDS = new Set([
   "steelbook", "steelbooks",
   // Teaching words ("l'andragogie": teaching adults, as pedagogy is for children)
   "andragogie", "andragogies", "andragogique", "andragogiques",
+  // "les méthodes expositives": the teacher presents, the class listens
+  "expositif", "expositive", "expositifs", "expositives",
   // American chat words and slang, and brands people type every day.
   "omw", "lmk", "idk", "idc", "tbh", "imo", "imho", "ngl", "smh", "wyd", "hbu", "ikr", "ttyl", "rn", "thx", "pls", "plz", "lol", "lmao", "lmfao",
   "lowkey", "highkey", "fam", "bougie", "rizz", "sus", "yeet", "adulting", "hangry", "bestie", "besties", "selfie", "selfies", "vibe", "vibes", "vibing", "ghosted", "ghosting",

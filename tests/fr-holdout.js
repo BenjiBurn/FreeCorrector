@@ -443,4 +443,9 @@ module.exports = [
   ["L'andragogie s'appuie sur l'expérience des apprenants.", null, null],
   ["Une approche andragogique de la formation.", null, null],
   ["Les principes andragogiques de Knowles.", null, null],
+  // Signalé depuis l'extension (1.5.3) : « les méthodes expositives » proposait « ex positives » (méthode où l'enseignant expose).
+  ["Les méthodes expositives", null, null],
+  ["La méthode expositive convient aux grands groupes.", null, null],
+  ["Un cours expositif suivi d'exercices.", null, null],
+  ["Des exposés expositifs et des ateliers.", null, null],
 ];
