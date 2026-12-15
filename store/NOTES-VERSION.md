@@ -8,6 +8,7 @@
 - « andragogie » (la pédagogie pour adultes) et « andragogique » ne sont plus des mots inconnus. Signalement #71.
 - « les méthodes expositives » proposait « ex positives » : « expositif / expositive » (méthode où l'enseignant expose) n'est plus un mot inconnu. Signalement #72.
 - « quelqu'un a qui la refourguer » proposait « l'a refourgué » : c'est « a » qui est souligné, corrigé en « à » (« à qui » + infinitif), même après un pronom ou un mot inconnu. Signalement #70.
+- Un paragraphe d'un seul mot (titre, entrée de menu) prend la langue de ses voisins : « Outils » dans une page en anglais était vérifié en anglais et proposait « Out's ». Quand l'autre langue connaît le mot, le paragraphe est vérifié dans cette langue (« Outils : » garde aussi son espace avant les deux-points). Signalement #73.
 
 ## 1.5.5
 

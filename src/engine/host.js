@@ -173,6 +173,36 @@ function fcEngineWarmup(settings, pageLang) {
   }
 }
 
+// A paragraph of a single word ("Outils", a menu entry or a heading) is too short to
+// tell its language and takes its neighbours' one. When that engine finds the word
+// misspelt but the other language knows it, the paragraph is the other language's:
+// its matches are replaced by those of the other engine (report #73: "Outils" in an
+// English text proposed "Out's"; "Outils :" keeps its French space before the colon).
+async function fcLoneWords(paragraphs, langs, matches, settings) {
+  let start = 0;
+  for (const [i, p] of paragraphs.entries()) {
+    const at = start;
+    start += p.length + 1;
+    const lone = /^(\s*)([\p{L}\p{M}][\p{L}\p{M}'’-]*)[\s.!?:;,…]*$/u.exec(p);
+    if (!lone) continue;
+    const offset = at + lone[1].length, word = lone[2];
+    if (!matches.some((m) => m.offset === offset && m.word === word && m.category === "spelling" && m.lang === langs[i])) continue;
+    const other = FC_LANGUAGES.find((l) => l !== langs[i]);
+    if (!fcEngines[other]) continue;
+    let found;
+    try {
+      found = await fcCheckWith(other, p, settings);
+    } catch {
+      continue; // The other engine failed: keep the underline.
+    }
+    if (found.some((f) => f.category === "spelling" && f.offset === lone[1].length)) continue;
+    matches = matches.filter((m) => m.offset < at || m.offset >= at + p.length)
+      .concat(found.map((f) => ({ ...f, offset: f.offset + at })))
+      .sort((a, b) => a.offset - b.offset);
+  }
+  return matches;
+}
+
 // `settings`: { language: "auto" | "fr" | "en", picky, dictionary, englishDialect }.
 // Returns { matches } or { error }.
 async function fcEngineCheck(text, settings) {
@@ -210,10 +240,11 @@ async function fcEngineCheck(text, settings) {
     const own = textFor(lang);
     if (own.trim()) jobs.push(fcCheckWith(lang, own, settings));
   }
-  const matches = (await Promise.all(jobs)).flat()
+  let matches = (await Promise.all(jobs)).flat()
     // An engine may report on the blanks standing for the other language
     // ("multiple spaces"): such a match does not quote the real text.
     .filter((m) => text.slice(m.offset, m.offset + m.length) === m.word)
     .sort((a, b) => a.offset - b.offset);
+  if (wanted === "auto") matches = await fcLoneWords(paragraphs, langs, matches, settings);
   return { matches: fcFilterDisabledRules(fcFilterDictionary(matches, settings.dictionary), settings.disabledRules) };
 }
