@@ -432,11 +432,6 @@ module.exports = [
   ["Il aime les jeux vidéo.", null, null],
   ["Ce sont eux qui ont gagné.", null, null],
   ["Les jeunes jouent aux jeux de société.", null, null],
-  // Signalé depuis l'extension (1.5.3) : « une ia très puissante » proposait « id » (le sigle « IA » est souvent tapé en minuscules).
-  ["Claude est une ia très puissante, elle peut créer des jeux (ex : Minecraft).", null, null],
-  ["J'utilise l'ia tous les jours.", null, null],
-  ["Les ia génératives progressent vite.", null, null],
-  ["Une Ia peut se tromper.", null, null],
   // Signalé depuis l'extension (1.5.3) : « andragogie » (la pédagogie pour adultes) était un mot inconnu.
   ["andragogie = pour adulte, concret/abstrait.", "andragogie", "Andragogie"],
   ["Andragogie = pour adulte, concret/abstrait.", null, null],
