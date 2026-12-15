@@ -1,6 +1,42 @@
 # Notes de version à coller dans les stores
 
-## 1.5.6 (prochaine version, pas encore publiée)
+## 1.5.6
+
+1.5.6 : Firefox, Chrome et Thunderbird (même numéro partout). Firefox et Chrome passent de 1.5.3 à 1.5.6 : ils reçoivent aussi les corrections du moteur de la 1.5.5 (#63, #65, #67). App Windows 0.7.2 avec les mêmes moteurs.
+
+**Français, Firefox et Thunderbird** (« Notes de version » ; Thunderbird : à coller à la main ; Chrome : rien à saisir) :
+
+```text
+• Moins de fausses alertes, grâce à vos signalements : « andragogie », « les méthodes expositives », « comment le mettre en marche », « sans savoir toute la portée »…
+• Mieux détecté : « a » pour « à » (« quelqu’un a qui parler », « qui aident FreeCorrector a s’améliorer »), et « jeux » proposé en premier pour « ejux ».
+• Une ligne courte en français au milieu d’un texte en anglais (ou l’inverse) n’est plus vérifiée dans la mauvaise langue (« Outils », « A titre informatif : »).
+• Thunderbird : le correcteur intégré de Thunderbird ne souligne plus les mêmes mots en double, et le bouton de la fenêtre de rédaction affiche simplement « FreeCorrector », le nombre de fautes restant sur son badge.
+Merci pour vos signalements !
+```
+
+**English** (Firefox and Thunderbird if an English field is offered):
+
+```text
+• Fewer false alarms in French, thanks to your reports.
+• Better detection of "a" written for "à" in French, and better suggestions for two swapped letters ("ejux" → "jeux").
+• A short line in French inside an English text (or the other way round) is no longer checked in the wrong language.
+• Thunderbird: Thunderbird’s own spell checker no longer underlines the same words a second time, and the compose window’s button simply reads "FreeCorrector", with the number of mistakes on its badge.
+Thank you for your reports!
+```
+
+**Notes aux testeurs** (Firefox et Thunderbird, en anglais) :
+
+```text
+No account or login is needed. Everything runs locally (CSP connect-src 'self'): no network requests, no data collected, no remote code. Our own code is neither minified nor bundled; the engines in vendor/ are unmodified copies of Grammalecte 2.3.0 and harper.js 2.10.0 (see NOTE_FOR_REVIEWERS.md).
+
+1.5.6 adds no permission.
+- Checking rules: engine/rules.js, engine/grammalecte-worker.js, engine/confusions.js, engine/informal.js, engine/suggestions.js. engine/host.js: a short paragraph whose language is only guessed from its neighbours (engine/language.js, fcInheritsLanguage) is checked by the other language's engine when that one finds no spelling mistake in it.
+- Thunderbird only (since 1.5.3: 1.5.4 and 1.5.5 went to Thunderbird alone): in the compose window, the underlines of an HTML message use the CSS Custom Highlight API and the number of mistakes is on the composeAction badge (content/ui.js, content/rich-field.js, thunderbird/compose.js), compose.onBeforeSend closes our card before sending. New in 1.5.6: the body no longer gets spellcheck="false" (Thunderbird ignores it there and sent it with the message); instead the background calls compose.setActiveDictionaries(tabId, []) once per compose window when our checker attaches, and compose_action has default_label "FreeCorrector". On web pages (Firefox), content scripts behave as in 1.5.3.
+
+Build: download https://github.com/BenjiBurn/FreeCorrector/archive/refs/tags/v1.5.6.zip, run "node scripts/build.js firefox" (or "thunderbird"; Node.js 18+, no dependencies), output in dist/freecorrector-1.5.6-firefox.zip (or -thunderbird.zip).
+
+To test: type "Ils peut venir demain." in any text field (in Thunderbird: in the body of a new message) and click "peut". In Thunderbird, a misspelt word typed in the message ("fautte") is underlined by FreeCorrector only, not also by Thunderbird's own spell checker.
+```
 
 **Détail des changements** (pour nous) :
 
