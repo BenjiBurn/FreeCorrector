@@ -437,4 +437,10 @@ module.exports = [
   ["J'utilise l'ia tous les jours.", null, null],
   ["Les ia génératives progressent vite.", null, null],
   ["Une Ia peut se tromper.", null, null],
+  // Signalé depuis l'extension (1.5.3) : « andragogie » (la pédagogie pour adultes) était un mot inconnu.
+  ["andragogie = pour adulte, concret/abstrait.", "andragogie", "Andragogie"],
+  ["Andragogie = pour adulte, concret/abstrait.", null, null],
+  ["L'andragogie s'appuie sur l'expérience des apprenants.", null, null],
+  ["Une approche andragogique de la formation.", null, null],
+  ["Les principes andragogiques de Knowles.", null, null],
 ];
