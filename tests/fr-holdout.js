@@ -449,4 +449,9 @@ module.exports = [
   ["Je trouverai bien quelqu'un à qui la refourguer.", null, null],
   ["Ce qu'il a qui manque, c'est du temps.", null, null],
   ["Elle a qui elle veut à ses côtés.", null, null],
+  // Signalé depuis Firefox 1.5.6 : « avenue » d'une adresse, accordé avec le nom d'avant (« avenu »).
+  ["Accès portail avenue Leclerc LV1", null, null],
+  ["Accès portail avenue de la République", null, null],
+  ["Parking allée des Tilleuls", null, null],
+  ["Le chemin avenue est fermé.", "avenue", "avenu"],
 ];

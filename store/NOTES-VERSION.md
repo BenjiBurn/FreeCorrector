@@ -5,6 +5,7 @@
 **Détail des changements** (pour nous) :
 
 - « to avoid capthas » proposait « capt has » : « captha(s) », « capcha(s) », « catpcha(s) » proposent maintenant « captcha(s) », accepté en minuscules (« captchas » était souligné pour la majuscule). Signalement #75 (app Windows 0.7.2).
+- « Accès portail avenue Leclerc » : « avenue » n'est plus accordé avec le nom d'avant (« avenu ») quand il commence une adresse (avenue, allée, place, rue… suivie d'un nom). Signalement #77 (Firefox 1.5.6).
 
 ## 1.5.6
 

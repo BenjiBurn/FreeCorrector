@@ -665,6 +665,10 @@ function checkParagraph(paragraph) {
         const lead = /(\p{L}+)\s+$/u.exec(paragraph.slice(Math.max(0, err.nStart - 40), err.nStart))?.[1];
         if (lead && spellChecker.getMorph(lead.toLowerCase()).some((x) => /:N[^/]*?:([fe]:|[mfe]:[pi])/.test(x))) continue;
       }
+      // "Accès portail avenue Leclerc", "parking allée des Tilleuls": a street name starts an
+      // address, not an adjective to agree with the noun before ("avenu", "allé").
+      if (/^(avenues?|allées?|chaussées?|montées?|places?|impasses?|voies?|routes?|rues?)$/i.test(m.word) &&
+          /^\s+(\p{Lu}|\d|(de|du|des|de\s+la)\s|d['’])/u.test(paragraph.slice(err.nEnd))) continue;
       // "-30 % en format découverte", "nos offres découverte", "le pack surprise": the noun in
       // apposition after an offer, invariable, not the participle "découvert" ("le monde
       // découverte par…" stays underlined).
