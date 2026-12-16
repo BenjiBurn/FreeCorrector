@@ -320,9 +320,10 @@ function looksLikeName(text, start, word, replacements = []) {
   // A first name the frequency list knows well (it comes from film subtitles;
   // typos such as "alot" or "untill" are far less frequent than names).
   if (frequency(word) >= 3) return true;
-  // "Priyanka says it's…": an unknown capitalized word acting as a subject.
+  // "Priyanka says it's…", "Fernanda shared": an unknown capitalized word acting as a subject.
   // "Isaacson writes that…", "Searle challenges this claim": an author and a reporting verb.
-  if (/^\s+(says|said|is|was|has|had|told|thinks|wants|just|will|can|and|loves|likes|got|gets|went|made|writes|wrote|argues|argued|challenges|challenged|considered|considers|believes|believed|claims|claimed|suggests|suggested|notes|noted|explains|explained|describes|described|defines|defined|proposed|proposes|recommends|recommended|disagreed|disagrees|agreed|agrees|replied|states|stated|concluded|coined|founded|insisted|warned|predicted|observed|remarked)\b/.test(text.slice(start + word.length))) return true;
+  // (Not a swap of letters: "Teh shared document".)
+  if (!replacements.some((r) => letters(r) === letters(word)) && /^\s+(says|said|shared|sent|asked|added|posted|mentioned|confirmed|commented|is|was|has|had|told|thinks|wants|just|will|can|and|loves|likes|got|gets|went|made|writes|wrote|argues|argued|challenges|challenged|considered|considers|believes|believed|claims|claimed|suggests|suggested|notes|noted|explains|explained|describes|described|defines|defined|proposed|proposes|recommends|recommended|disagreed|disagrees|agreed|agrees|replied|states|stated|concluded|coined|founded|insisted|warned|predicted|observed|remarked)\b/.test(text.slice(start + word.length))) return true;
   // "Yitzhak Navon, Ben-Gurion's secretary", "Demis Hassabis of DeepMind": a first name
   // before a surname the frequency list does not know either.
   const surname = text.slice(start + word.length).match(/^ (\p{Lu}[\p{L}’'-]+)/u)?.[1];

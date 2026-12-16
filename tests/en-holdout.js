@@ -99,4 +99,8 @@ module.exports = [
   ["The site asks for a CAPTCHA before you log in.", null, null],
   ["I met the capt yesterday.", null, null],
   ["Our captain has arrived.", null, null],
+  // Signalé depuis Chrome 1.5.6 : « Fernanda shared » proposait « Fernando ».
+  ["Fernanda shared the document with the team.", null, null],
+  ["Fernanda sent the slides yesterday.", null, null],
+  ["Teh shared document is here.", "Teh", "The"],
 ];
