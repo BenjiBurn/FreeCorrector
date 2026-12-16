@@ -4,7 +4,7 @@
 
 **Détail des changements** (pour nous) :
 
-- « to avoid capthas » proposait « capt has » : « captha(s) », « capcha(s) », « catpcha(s) » proposent maintenant « CAPTCHA(s) ». Signalement #75 (app Windows 0.7.2).
+- « to avoid capthas » proposait « capt has » : « captha(s) », « capcha(s) », « catpcha(s) » proposent maintenant « captcha(s) », accepté en minuscules (« captchas » était souligné pour la majuscule). Signalement #75 (app Windows 0.7.2).
 
 ## 1.5.6
 
