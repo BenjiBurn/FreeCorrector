@@ -1,5 +1,11 @@
 # Notes de version à coller dans les stores
 
+## 1.5.7 (prochaine version, pas encore publiée)
+
+**Détail des changements** (pour nous) :
+
+- « to avoid capthas » proposait « capt has » : « captha(s) », « capcha(s) », « catpcha(s) » proposent maintenant « CAPTCHA(s) ». Signalement #75 (app Windows 0.7.2).
+
 ## 1.5.6
 
 1.5.6 : Firefox, Chrome et Thunderbird (même numéro partout). Firefox et Chrome passent de 1.5.3 à 1.5.6 : ils reçoivent aussi les corrections du moteur de la 1.5.5 (#63, #65, #67). App Windows 0.7.2 avec les mêmes moteurs.
