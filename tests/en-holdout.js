@@ -91,9 +91,11 @@ module.exports = [
   ["Please prefill the form before you submit it.", null, null],
   ["The prerendered pages load much faster.", null, null],
   ["His presense of mind saved us.", "presense", "presence"],
-  // Signalé depuis l'extension (Windows 0.7.2) : « capthas » proposait « capt has » au lieu de « CAPTCHAs ».
-  ["Quick tips on using the browser correctly to avoid capthas and how to deal with them.", "capthas", "CAPTCHAs"],
-  ["Solve the capcha to continue.", "capcha", "CAPTCHA"],
+  // Signalé depuis l'extension (Windows 0.7.2) : « capthas » proposait « capt has » au lieu de « captchas ».
+  ["Quick tips on using the browser correctly to avoid capthas and how to deal with them.", "capthas", "captchas"],
+  ["Solve the capcha to continue.", "capcha", "captcha"],
+  ["Bots can solve most captchas today.", null, null],
+  ["Please fill in the captcha below.", null, null],
   ["The site asks for a CAPTCHA before you log in.", null, null],
   ["I met the capt yesterday.", null, null],
   ["Our captain has arrived.", null, null],

@@ -349,7 +349,7 @@ function dialectForm(word) {
 // British words the rules above do not turn into American ones ("practise", "cheque", "tyre").
 const EN_BRITISH = /^(practis(e|es|ed|ing)|cheques?|tyres?|kerbs?|aluminium|ploughs?|pyjamas|mums?|storeys|whilst|amongst|learnt|spelt|dreamt|burnt|aeroplanes?|manoeuvres?|jewellery|cosy|sceptical|enquir(y|ies|e|ed|ing|er|ers)|fulfil|enrol|instalments?|ageing|judgements?|moustaches?|draughts?|offences?|licences?|defences?|programmes?|catalogues?|dialogues?|grey|afterwards|focuss(ed|es|ing)|mediaeval|sizeable)$/i;
 // Right words Harper's dictionary lacks ("employee wellbeing", "a gauge invariance").
-const EN_KNOWN_WORDS = /^(wellbeing|invariances?|wavefunctions?|rulesets?|matchdays?|timewasting|redshifts?|lensing|futsal|bosons?|reprises?|affective|affectively|blokes?|borage|waisted)$/i;
+const EN_KNOWN_WORDS = /^(wellbeing|invariances?|wavefunctions?|rulesets?|matchdays?|timewasting|redshifts?|lensing|futsal|bosons?|reprises?|affective|affectively|blokes?|borage|waisted|captchas?)$/i;
 // A known word behind a scientific or learned prefix, which Harper offers to split:
 // "antisymmetric", "pseudotensor", "bioenergy". Not "inter" ("interresting" -> "inter resting").
 const EN_LEARNED_PREFIX = /^(anti|pseudo|non|semi|bio|neuro|quasi|proto|macro|micro|multi|poly|mono|cyber|electro|thermo|hydro|geo|socio|psycho|hyper|ultra|meta)(\p{L}{4,})$/iu;
@@ -398,8 +398,9 @@ function editedProseFalseAlarm(paragraph, forHarper, offset, end, word, kind, re
     // "frequency f is", "a matrix A": a variable.
     if (/^[defghjlmopqstvwz]$/.test(word)) return true;
   }
-  // "with a latex bladder", "active lidar": the material and the technique, not the brands.
-  if (kind === "Capitalization" && /^(latex|lidar)$/.test(word)) return true;
+  // "with a latex bladder", "active lidar", "solve the captchas": the material, the technique and
+  // the test as common nouns, not the brands or the acronym.
+  if (kind === "Capitalization" && /^(latex|lidar|captchas?)$/.test(word)) return true;
   // "DeepMind developed…", "McCarthy defines…": a capital asked for in the middle of a sentence.
   if (kind === "Capitalization" && /^This sentence does not start/.test(message) && /[\p{L}\p{N},;]\s+$/u.test(before)) return true;
   // "Löwenthal nevertheless remained": the name before was blanked for Harper; not a sentence start.

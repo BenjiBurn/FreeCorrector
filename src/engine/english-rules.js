@@ -50,8 +50,8 @@ const EN_MISSPELLINGS = {
   stregth: "strength", suprise: "surprise", suprised: "surprised", temperture: "temperature", thier: "their", tought: "taught",
   truley: "truly", unfortunatly: "unfortunately", usualy: "usually", wonderfull: "wonderful", writting: "writing",
   wether: "whether", adress: "address", alot: "a lot", alright: "alright", datas: "data",
-  // "to avoid capthas" -> "CAPTCHAs", not "capt has" (the spelling the dictionary knows).
-  captha: "CAPTCHA", capthas: "CAPTCHAs", capcha: "CAPTCHA", capchas: "CAPTCHAs", catpcha: "CAPTCHA", catpchas: "CAPTCHAs",
+  // "to avoid capthas" -> "captchas", not "capt has" ("captcha" is accepted in lowercase, english.js).
+  captha: "captcha", capthas: "captchas", capcha: "captcha", capchas: "captchas", catpcha: "captcha", catpchas: "captchas",
   // regularized irregular verbs and plurals
   teached: "taught", buyed: "bought", thinked: "thought", goed: "went", runned: "ran", catched: "caught", bringed: "brought",
   eated: "ate", drinked: "drank", writed: "wrote", speaked: "spoke", falled: "fell", feeled: "felt", keeped: "kept",
