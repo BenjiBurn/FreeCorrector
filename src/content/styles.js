@@ -110,7 +110,7 @@ const FC_CSS = `
   position: absolute;
   left: 0;
   right: 0;
-  bottom: calc(-1 * var(--fc-w) - 2px);
+  bottom: calc(-1px - var(--fc-w) / 2);
   height: calc(var(--fc-w) + 3px);
   background:
     radial-gradient(circle at 50% 0, transparent calc(var(--fc-w) + 0.5px), var(--fc-c) calc(var(--fc-w) + 1px), var(--fc-c) calc(2 * var(--fc-w) + 0.5px), transparent calc(2 * var(--fc-w) + 1px)) 0 0 / calc(4 * var(--fc-w) + 2px) 100% repeat-x,
