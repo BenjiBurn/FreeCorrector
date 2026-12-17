@@ -64,9 +64,12 @@ const FC_CSS = `
   will-change: transform;
 }
 
+/* The line and its width: "Apparence du soulignement" in the options (ui.js sets
+   --fc-line and --fc-width on .fc-layer, and the colours above). */
 .fc-err {
   text-decoration-line: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-style: var(--fc-line, solid);
+  text-decoration-thickness: var(--fc-width, 2px);
   text-underline-offset: 3px;
   text-decoration-skip-ink: none;
   text-decoration-color: var(--fc-grammar);
@@ -88,12 +91,31 @@ const FC_CSS = `
 }
 
 .fc-mark {
+  --fc-c: var(--fc-grammar);
   position: absolute;
-  border-bottom: 2px solid var(--fc-grammar);
+  border-bottom: var(--fc-width, 2px) solid var(--fc-c);
+  border-bottom-style: var(--fc-line, solid);
   border-radius: 2px;
 }
-.fc-mark.fc-spelling { border-bottom-color: var(--fc-spelling); }
-.fc-mark.fc-style, .fc-mark.fc-typo { border-bottom-color: var(--fc-style); }
+.fc-mark.fc-spelling { --fc-c: var(--fc-spelling); }
+.fc-mark.fc-style, .fc-mark.fc-typo { --fc-c: var(--fc-style); }
+/* Rounded ends would eat the first and last dots or dashes. */
+.fc-layer[data-line="dotted"] .fc-mark, .fc-layer[data-line="dashed"] .fc-mark { border-radius: 0; }
+/* A wavy line: borders have none, so two rows of half circles drawn with
+   gradients (no image: a page's CSP could block a data: URL). */
+.fc-layer[data-line="wavy"] .fc-mark { border-bottom: 0; }
+.fc-layer[data-line="wavy"] .fc-mark::after {
+  --fc-w: var(--fc-width, 2px);
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--fc-w) - 2px);
+  height: calc(var(--fc-w) + 3px);
+  background:
+    radial-gradient(circle at 50% 0, transparent calc(var(--fc-w) + 0.5px), var(--fc-c) calc(var(--fc-w) + 1px), var(--fc-c) calc(2 * var(--fc-w) + 0.5px), transparent calc(2 * var(--fc-w) + 1px)) 0 0 / calc(4 * var(--fc-w) + 2px) 100% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent calc(var(--fc-w) + 0.5px), var(--fc-c) calc(var(--fc-w) + 1px), var(--fc-c) calc(2 * var(--fc-w) + 0.5px), transparent calc(2 * var(--fc-w) + 1px)) calc(2 * var(--fc-w) + 1px) 0 / calc(4 * var(--fc-w) + 2px) 100% repeat-x;
+}
 .fc-mark.fc-active.fc-spelling { background: color-mix(in srgb, var(--fc-spelling) 18%, transparent); }
 .fc-mark.fc-active.fc-grammar { background: color-mix(in srgb, var(--fc-grammar) 22%, transparent); }
 .fc-mark.fc-active.fc-style, .fc-mark.fc-active.fc-typo { background: color-mix(in srgb, var(--fc-style) 18%, transparent); }

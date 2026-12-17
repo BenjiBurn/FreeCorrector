@@ -1,4 +1,4 @@
-/* global fcApi, fcGetSettings, fcParagraphLanguages, FcUi, FcTextField, fcLocalizePage, fcT, fcPlural, fcMatchLabel, fcUiLang, fcIsExtension */
+/* global fcApi, fcGetSettings, fcParagraphLanguages, FcUi, FcTextField, fcLocalizePage, fcT, fcPlural, fcMatchLabel, fcUiLang, fcIsExtension, fcUnderlineLook, fcUnderlineSettingsChanged */
 
 fcLocalizePage();
 
@@ -29,6 +29,15 @@ for (const tabs of document.querySelectorAll(".tabs")) tabs.hidden = !fcIsExtens
 
   const ui = new FcUi();
   ui.sentenceRules = settings.sentenceRules;
+  // The list's colours follow the underlines' ("Apparence du soulignement").
+  const listColors = (s) => {
+    const { colors } = fcUnderlineLook(s);
+    for (const name of ["spelling", "grammar", "style"]) document.documentElement.style.setProperty(`--${name}`, colors[name]);
+  };
+  listColors(settings);
+  fcApi.storage.onChanged?.addListener((changes, area) => {
+    if (area === "local" && fcUnderlineSettingsChanged(changes)) fcGetSettings().then(listColors, () => {});
+  });
   const field = new FcTextField(textEl, ui);
   ui.addField(field);
   const baseFieldChanged = ui.fieldChanged.bind(ui);

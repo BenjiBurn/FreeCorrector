@@ -74,6 +74,45 @@
           <option value="dark" data-i18n="themeDark">Sombre</option>
         </select>
       </label>
+      <!-- Open by default (it can be folded): only in the options, nothing to choose at install. -->
+      <details id="look" class="look" open>
+        <summary>
+          <strong data-i18n="optLook">Apparence du soulignement</strong>
+          <span class="muted" data-i18n="optLookHint">Couleurs adaptées au daltonisme ou à votre goût, forme et épaisseur du trait.</span>
+        </summary>
+        <p id="look-preview" class="look-preview" aria-hidden="true"></p>
+        <label class="row">
+          <strong data-i18n="optLookColors">Couleurs</strong>
+          <select id="underline-colors">
+            <option value="default" data-i18n="lookColorsDefault">Par défaut</option>
+            <option value="colorblind" data-i18n="lookColorsColorblind">Adaptées au daltonisme</option>
+            <option value="custom" data-i18n="lookColorsCustom">Personnalisées</option>
+          </select>
+        </label>
+        <div id="custom-colors" class="custom-colors" hidden>
+          <label><input type="color" id="color-spelling"> <span data-i18n="catSpelling">Orthographe</span></label>
+          <label><input type="color" id="color-grammar"> <span data-i18n="catGrammar">Grammaire</span></label>
+          <label><input type="color" id="color-style"> <span data-i18n="catStyle">Style</span></label>
+        </div>
+        <label class="row">
+          <strong data-i18n="optLookLine">Trait</strong>
+          <select id="underline-line">
+            <option value="solid" data-i18n="lookLineSolid">Continu</option>
+            <option value="wavy" data-i18n="lookLineWavy">Ondulé</option>
+            <option value="dotted" data-i18n="lookLineDotted">Pointillé</option>
+            <option value="dashed" data-i18n="lookLineDashed">Tirets</option>
+          </select>
+        </label>
+        <label class="row">
+          <strong data-i18n="optLookWidth">Épaisseur</strong>
+          <select id="underline-width">
+            <option value="1" data-i18n="lookWidthThin">Fin</option>
+            <option value="2" data-i18n="lookWidthNormal">Normal</option>
+            <option value="3" data-i18n="lookWidthThick">Épais</option>
+          </select>
+        </label>
+        <button type="button" id="look-reset" class="link" data-i18n="optLookReset" hidden>Rétablir l’apparence par défaut</button>
+      </details>
       <p id="shortcut" class="muted"></p>
       <p id="shortcut-toggle" class="muted"></p>
     </section>

@@ -165,3 +165,16 @@ footer .version {
 
 /* "Vos statistiques": the number of fixes, in bold (strong). */
 .fixed { margin: 0 0 6px; }
+
+/* "Apparence du soulignement": open by default, under the theme. */
+.look { border-bottom: 1px solid var(--border); }
+.look summary { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; cursor: pointer; list-style: none; }
+.look summary::-webkit-details-marker { display: none; }
+.look summary strong::after { content: " ›"; color: var(--muted); }
+.look[open] summary strong::after { content: " ⌄"; }
+.look .row { padding: 8px 0 8px 12px; border-bottom: 0; }
+.look-preview { margin: 4px 0 8px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--field); white-space: pre; }
+.custom-colors { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0 0 8px 12px; }
+.custom-colors label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.custom-colors input[type="color"] { width: 32px; height: 24px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: none; cursor: pointer; }
+#look-reset { margin: 0 0 12px 12px; }

@@ -1,4 +1,4 @@
-/* global fcApi, fcGetSettings, fcSetSettings, fcLocalizePage, fcT, fcPlural, fcUiLang */
+/* global fcApi, FC_DEFAULTS, FC_UNDERLINE_PALETTES, fcGetSettings, fcSetSettings, fcLocalizePage, fcT, fcPlural, fcUiLang, fcUnderlineLook */
 
 fcLocalizePage();
 
@@ -50,6 +50,7 @@ fcLocalizePage();
     $("language").value = settings.language;
     $("english-dialect").value = settings.englishDialect;
     $("theme").value = settings.theme;
+    renderLook();
 
     $("words").replaceChildren(
       ...settings.dictionary.map((word) =>
@@ -73,6 +74,48 @@ fcLocalizePage();
     );
     $("no-sites").hidden = settings.disabledSites.length > 0;
   }
+
+  // ---------- "Apparence du soulignement" ----------
+
+  const LOOK_NAMES = ["spelling", "grammar", "style"];
+  const LOOK_LABELS = { spelling: "catSpelling", grammar: "catGrammar", style: "catStyle" };
+
+  function renderLook() {
+    const look = fcUnderlineLook(settings);
+    $("underline-colors").value = settings.underlineColors in FC_UNDERLINE_PALETTES || settings.underlineColors === "custom"
+      ? settings.underlineColors : "default";
+    $("underline-line").value = look.line;
+    $("underline-width").value = String(look.width);
+    $("custom-colors").hidden = settings.underlineColors !== "custom";
+    for (const name of LOOK_NAMES) $(`color-${name}`).value = look.colors[name];
+    // The three kinds of mistakes, underlined the way the fields will show them.
+    $("look-preview").replaceChildren(...LOOK_NAMES.flatMap((name, i) => {
+      const word = document.createElement("span");
+      word.textContent = fcT(LOOK_LABELS[name]);
+      word.style.textDecoration = `underline ${look.line} ${look.width}px ${look.colors[name]}`;
+      word.style.textUnderlineOffset = "3px";
+      word.style.textDecorationSkipInk = "none";
+      return i ? [document.createTextNode("   "), word] : [word];
+    }));
+    const changed = settings.underlineColors !== "default" || look.line !== "solid" || look.width !== 2;
+    $("look-reset").hidden = !changed;
+  }
+
+  $("underline-colors").addEventListener("change", (e) => {
+    const patch = { underlineColors: e.target.value };
+    // Custom colours start from the ones on screen.
+    if (e.target.value === "custom" && !settings.underlineCustom) patch.underlineCustom = fcUnderlineLook(settings).colors;
+    fcSetSettings(patch);
+  });
+  for (const name of LOOK_NAMES) {
+    $(`color-${name}`).addEventListener("change", (e) =>
+      fcSetSettings({ underlineCustom: { ...fcUnderlineLook(settings).colors, [name]: e.target.value } }));
+  }
+  $("underline-line").addEventListener("change", (e) => fcSetSettings({ underlineLine: e.target.value }));
+  $("underline-width").addEventListener("change", (e) => fcSetSettings({ underlineWidth: +e.target.value }));
+  $("look-reset").addEventListener("click", () => fcSetSettings({
+    underlineColors: FC_DEFAULTS.underlineColors, underlineLine: FC_DEFAULTS.underlineLine, underlineWidth: FC_DEFAULTS.underlineWidth,
+  }));
 
   // The shortcuts as the user set them in the browser.
   Promise.resolve(fcApi.commands?.getAll?.()).then((commands) => {

@@ -1,5 +1,5 @@
 /* exported FcUi, FC_COMPOSE_WINDOW */
-/* global FC_CSS, fcApi, fcGetSettings, fcSetSettings, fcRuleKey, fcT, fcPlural, fcUiLang, fcWarmup, fcIsExtension, fcErrorText */
+/* global FC_CSS, FC_DEFAULTS, fcApi, fcGetSettings, fcSetSettings, fcRuleKey, fcT, fcPlural, fcUiLang, fcWarmup, fcIsExtension, fcErrorText, fcUnderlineLook, fcUnderlineSettingsChanged */
 
 // Owns FreeCorrector's single shadow root on the page: the per-field layers,
 // the suggestion card and the error-list panel.
@@ -8,11 +8,16 @@ const FC_MAX_CARD_SUGGESTIONS = 5;
 const FC_CATEGORY_KEY = { spelling: "catSpelling", grammar: "catGrammar", style: "catStyle", typo: "catTypo" };
 const FC_COMPOSE_WINDOW = location.href.startsWith("about:blank?compose");
 
-// Underlines drawn with the CSS Custom Highlight API (see FcUi.detached).
-const FC_HIGHLIGHT_COLORS = { spelling: "229, 72, 77", grammar: "245, 165, 36", style: "59, 130, 246" };
-const FC_HIGHLIGHT_CSS = Object.entries(FC_HIGHLIGHT_COLORS).map(([name, rgb]) =>
-  `::highlight(fc-${name}) { text-decoration: underline 2px rgb(${rgb}); text-underline-offset: 3px; text-decoration-skip-ink: none; }\n` +
-  `::highlight(fc-active-${name}) { background-color: rgba(${rgb}, ${name === "grammar" ? 0.22 : 0.18}); }`).join("\n");
+// Underlines drawn with the CSS Custom Highlight API (see FcUi.detached), in the
+// colours, line and width of the options (fcUnderlineLook, lib/settings.js).
+const FC_HIGHLIGHT_NAMES = ["spelling", "grammar", "style"];
+function fcHighlightCss({ colors, line, width }) {
+  return FC_HIGHLIGHT_NAMES.map((name) => {
+    const rgb = [1, 3, 5].map((i) => parseInt(colors[name].slice(i, i + 2), 16)).join(", ");
+    return `::highlight(fc-${name}) { text-decoration: underline ${line} ${width}px rgb(${rgb}); text-underline-offset: 3px; text-decoration-skip-ink: none; }\n` +
+      `::highlight(fc-active-${name}) { background-color: rgba(${rgb}, ${name === "grammar" ? 0.22 : 0.18}); }`;
+  }).join("\n");
+}
 
 // "Orthographe", or "Grammaire · anglais" when the text is not in the interface language.
 function fcMatchLabel(match) {
@@ -30,6 +35,7 @@ class FcUi {
     this.panel = null; // { field, el }
     this.frame = 0;
     this.sentenceRules = true;
+    this.look = fcUnderlineLook(FC_DEFAULTS); // until the settings arrive (applyLook)
 
     this.host = document.createElement("freecorrector-root");
     this.host.style.cssText =
@@ -61,8 +67,9 @@ class FcUi {
       for (const el of document.querySelectorAll("freecorrector-root")) el.remove();
       try {
         const sheet = new CSSStyleSheet();
-        sheet.replaceSync(FC_HIGHLIGHT_CSS);
+        sheet.replaceSync(fcHighlightCss(fcUnderlineLook(FC_DEFAULTS)));
         document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+        this.highlightSheet = sheet;
       } catch (err) {
         console.error("[FreeCorrector]", err);
       }
@@ -74,9 +81,16 @@ class FcUi {
       if (value === "light" || value === "dark") this.layer.dataset.theme = value;
       else delete this.layer.dataset.theme;
     };
-    fcGetSettings().then((settings) => theme(settings.theme), () => {});
+    // The underlines' colours, line and width ("Apparence du soulignement").
+    const look = (settings) => this.applyLook(fcUnderlineLook(settings));
+    fcGetSettings().then((settings) => {
+      theme(settings.theme);
+      look(settings);
+    }, () => {});
     fcApi.storage.onChanged?.addListener((changes, area) => {
-      if (area === "local" && "theme" in changes) theme(changes.theme.newValue);
+      if (area !== "local") return;
+      if ("theme" in changes) theme(changes.theme.newValue);
+      if (fcUnderlineSettingsChanged(changes)) fcGetSettings().then(look, () => {});
     });
 
     this.schedule = this.schedule.bind(this);
@@ -105,6 +119,23 @@ class FcUi {
     fcWarmup();
   }
 
+  // On the layer, which holds the underlines, the counter and the card (styles.js).
+  applyLook({ colors, line, width }) {
+    this.look = { colors, line, width };
+    // The compose window's button takes the new colour at the next check (showCount).
+    if (this.detached) this.count = "";
+    const style = this.layer.style;
+    for (const name of FC_HIGHLIGHT_NAMES) style.setProperty(`--fc-${name}`, colors[name]);
+    style.setProperty("--fc-line", line);
+    style.setProperty("--fc-width", `${width}px`);
+    this.layer.dataset.line = line;
+    try {
+      this.highlightSheet?.replaceSync(fcHighlightCss({ colors, line, width }));
+    } catch (err) {
+      console.error("[FreeCorrector]", err);
+    }
+  }
+
   get panelField() {
     return this.panel?.field ?? null;
   }
@@ -121,7 +152,7 @@ class FcUi {
   // The underlines of every field, as CSS highlights.
   paintHighlights() {
     const groups = {};
-    for (const name of Object.keys(FC_HIGHLIGHT_COLORS)) {
+    for (const name of FC_HIGHLIGHT_NAMES) {
       groups[name] = [];
       groups[`active-${name}`] = [];
     }
@@ -152,7 +183,7 @@ class FcUi {
     } else if (n > 0) {
       text = n > 99 ? "99+" : String(n);
       const minor = !field.matches.some((m) => m.category === "spelling" || m.category === "grammar");
-      color = `rgb(${minor ? FC_HIGHLIGHT_COLORS.grammar : FC_HIGHLIGHT_COLORS.spelling})`;
+      color = minor ? this.look.colors.grammar : this.look.colors.spelling;
       title = `FreeCorrector : ${fcPlural("badgeProblems", n)}`;
     }
     const key = `${text}|${color}|${title}`;

@@ -4,6 +4,7 @@
 
 **Détail des changements** (pour nous) :
 
+- Nouveau, discret : « Apparence du soulignement » dans les options (section sous le thème, ouverte par défaut et repliable). Couleurs par défaut, adaptées au daltonisme (Okabe-Ito : vermillon, bleu, pourpre) ou personnalisées ; trait continu, ondulé, pointillé ou tirets ; épaisseur fine, normale ou épaisse. Suivi partout : champs simples, champs riches (vague dessinée en dégradés CSS), Google Docs, Thunderbird (surlignages CSS), pastille du compteur, liste de la page Correcteur. Rien à choisir à l'installation. Pas dans l'app Windows (soulignements dessinés par l'app).
 - « to avoid capthas » proposait « capt has » : « captha(s) », « capcha(s) », « catpcha(s) » proposent maintenant « captcha(s) », accepté en minuscules (« captchas » était souligné pour la majuscule). Signalement #75 (app Windows 0.7.2).
 - « Fernanda shared » : un prénom inconnu en début de phrase suivi de « shared », « sent », « asked », « added », « posted »… n'est plus souligné (« Fernando »). Signalement #76 (Chrome 1.5.6).
 - « Accès portail avenue Leclerc » : « avenue » n'est plus accordé avec le nom d'avant (« avenu ») quand il commence une adresse (avenue, allée, place, rue… suivie d'un nom). Signalement #77 (Firefox 1.5.6).

@@ -1,7 +1,7 @@
 // Shared by the background script, content scripts, popup and options page.
 // Each context loads this file as a classic script, so everything here is global.
 
-/* exported fcApi, FC_DEFAULTS, fcGetSettings, fcSetSettings, fcHostOf, fcRuleKey, fcCountFixes, fcIsExtension */
+/* exported fcApi, FC_DEFAULTS, FC_UNDERLINE_PALETTES, fcGetSettings, fcSetSettings, fcHostOf, fcRuleKey, fcCountFixes, fcIsExtension, fcUnderlineLook, fcUnderlineSettingsChanged */
 
 const fcApi = globalThis.browser ?? globalThis.chrome;
 
@@ -18,7 +18,39 @@ const FC_DEFAULTS = Object.freeze({
   // "auto" (the browser's or Windows' light or dark mode), "light" or "dark":
   // the extension's pages and the bubble.
   theme: "auto",
+  // "Apparence du soulignement" (options): the colours
+  // ("default", "colorblind" or "custom", then underlineCustom), the line
+  // ("solid", "wavy", "dotted", "dashed") and its width in pixels (1 to 3).
+  underlineColors: "default",
+  underlineCustom: null,
+  underlineLine: "solid",
+  underlineWidth: 2,
 });
+
+const FC_UNDERLINE_PALETTES = Object.freeze({
+  default: { spelling: "#e5484d", grammar: "#f5a524", style: "#3b82f6" },
+  // Okabe and Ito's colours, told apart with the common colour blindnesses
+  // (red-green above all): vermilion, blue, reddish purple.
+  colorblind: { spelling: "#d55e00", grammar: "#0072b2", style: "#cc79a7" },
+});
+
+// What the underlines look like: { colors: { spelling, grammar, style }, line, width }.
+function fcUnderlineLook(settings) {
+  const base = FC_UNDERLINE_PALETTES.default;
+  let colors = FC_UNDERLINE_PALETTES[settings.underlineColors] ?? base;
+  if (settings.underlineColors === "custom") {
+    const custom = settings.underlineCustom ?? {};
+    const valid = (c) => /^#[0-9a-f]{6}$/i.test(c ?? "");
+    colors = Object.fromEntries(Object.keys(base).map((k) => [k, valid(custom[k]) ? custom[k] : base[k]]));
+  }
+  const line = ["solid", "wavy", "dotted", "dashed"].includes(settings.underlineLine) ? settings.underlineLine : "solid";
+  const width = [1, 2, 3].includes(+settings.underlineWidth) ? +settings.underlineWidth : 2;
+  return { colors, line, width };
+}
+
+function fcUnderlineSettingsChanged(changes) {
+  return ["underlineColors", "underlineCustom", "underlineLine", "underlineWidth"].some((k) => k in changes);
+}
 
 // A stable name for the rule behind a match, to turn it off for good.
 // Grammalecte rule ids are stable; our own rules and Harper's are named by
