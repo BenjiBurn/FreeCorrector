@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using UIA = Interop.UIAutomationClient;
@@ -47,6 +48,9 @@ namespace FreeCorrector
         // The text of the field, as last read (the report page needs the sentence).
         public string? Text => text;
         DateTime changedAt;
+        // Some applications answer slowly (Outlook, on a long reply): the text is
+        // then read less often, not to slow them down.
+        DateTime nextRead;
         string? asked;
         bool fresh;
         // Where the last edit ended in the text (-1: none seen yet).
@@ -105,6 +109,7 @@ namespace FreeCorrector
             asked = null;
             fresh = false;
             editEnd = -1;
+            nextRead = DateTime.MinValue;
             matches = new();
             anchors = new();
             Publish(new());
@@ -166,7 +171,8 @@ namespace FreeCorrector
             }
             if (field == null) return;
 
-            var raw = Whole(field.Text(MaxChars));
+            var raw = text;
+            if (raw == null || DateTime.UtcNow >= nextRead) raw = Read();
             if (raw != text)
             {
                 editEnd = text != null ? Shift(text, raw) : -1;
@@ -248,7 +254,9 @@ namespace FreeCorrector
                 {
                     m.Offset += delta;
                     keptMatches.Add(m);
-                    keptAnchors.Add(field!.Locate(m, now));
+                    // Word's ranges move with the text: a search from the start of
+                    // the document, for each mark, is slow in a long one.
+                    keptAnchors.Add(anchors[i] != null && anchors[i]!.Holds(m) ? anchors[i] : field!.Locate(m, now));
                 }
             }
             matches = keptMatches;
@@ -295,6 +303,36 @@ namespace FreeCorrector
             try { name = Process.GetProcessById(pid).ProcessName; }
             catch (ArgumentException) { name = ""; }
             return processNames[pid] = name;
+        }
+
+        // The user's own text: up to the quoted message of a reply, or the
+        // first MaxChars characters.
+        long readTime;
+        string Read()
+        {
+            var watch = Stopwatch.StartNew();
+            var all = field!.Text(MaxChars);
+            readTime = watch.ElapsedMilliseconds;
+            // A slow read (more than 20 ms): the next one waits five times as long, 1.5 s at most.
+            nextRead = DateTime.UtcNow.AddMilliseconds(readTime > 20 ? Math.Min(1500, readTime * 5) : 0);
+            var quote = QuoteStart(all);
+            return quote >= 0 ? all[..quote] : Whole(all);
+        }
+
+        // Where the quoted message of a reply or a forward starts, or -1: Outlook's
+        // header ("De : … / Envoyé : …", "From: … / Sent: …"), an "Original
+        // Message" line, or "Le … a écrit :" / "On … wrote:". Everything after it
+        // was written by others, and in a long thread it is most of the text.
+        static readonly Regex QuoteHeader = new(
+            @"^[ \t\u00a0]*(?:De|From)[ \t\u00a0]*:[^\n]*\n(?:[^\n]*\n){0,2}[ \t\u00a0]*(?:Envoyé|Date|Sent)[ \t\u00a0]*:" +
+            @"|^[ \t\u00a0]*-{3,}[ \t\u00a0]*(?:Message d'origine|Message d’origine|Original Message|Message transféré|Forwarded message)[ \t\u00a0]*-{3,}" +
+            @"|^[ \t\u00a0]*(?:Le|On)[ \t\u00a0][^\n]{5,200}(?:a écrit|wrote)[ \t\u00a0]*:[ \t\u00a0]*$",
+            RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        static int QuoteStart(string text)
+        {
+            var m = QuoteHeader.Match(Normalize(text));
+            return m.Success ? m.Index : -1;
         }
 
         // A text read up to MaxChars may stop in the middle of a word (a long
@@ -351,7 +389,8 @@ namespace FreeCorrector
             field = Usable(el, el.CurrentProcessId);
             Log.Write($"probe: {ProcessName(el.CurrentProcessId)} / type {el.CurrentControlType} / " + (field?.GetType().Name ?? "skipped"));
             if (field == null) return;
-            var raw = Whole(field.Text(MaxChars));
+            var raw = Read();
+            Log.Write($"probe: {raw.Length} characters read in {readTime} ms");
             var found = check(Normalize(raw)).GetAwaiter().GetResult() ?? new();
             foreach (var m in found)
             {

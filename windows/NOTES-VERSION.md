@@ -4,6 +4,29 @@
 dans le champ « Nouveautés de cette version » de la fiche, en français et en anglais
 (1500 caractères au maximum chacune).
 
+## 0.7.3 (prochaine version, pas encore publiée)
+
+Signalé de vive voix (2026-12-18) : l'app fait ramer Outlook de bureau en répondant à de gros mails (réponses de réponses).
+
+**Détail** (pour nous) : `Watcher.cs` lisait jusqu'à 20 000 caractères toutes les 150 ms, historique cité compris, et à chaque frappe recherchait depuis le début du document chacune des 80 marques au plus situées après le curseur (celles de l'historique). Maintenant :
+- le texte s'arrête à l'en-tête du message cité (« De : … / Envoyé : … », « From: … / Sent: … », « -----Original Message----- », « Le … a écrit : », « On … wrote: ») : seule la réponse est vérifiée et soulignée ;
+- après une frappe, une marque dont la plage suit encore son mot (Word) la garde au lieu d'être recherchée ;
+- une lecture lente (plus de 20 ms) espace la suivante (5 fois sa durée, 1,5 s au plus) ;
+- `Fields.cs` : une plage hors de vue dont la position échoue (E_UNEXPECTED dans WordPad) n'a pas de boîte, au lieu de tout recommencer (lecture, vérification, placement) à chaque tour.
+Testé avec `--probe` dans WordPad sur un fil de 40 messages cités : 100 caractères lus au lieu de 20 000, 5 fautes au lieu de toutes celles de l'historique. Pas d'Outlook classique sur ce PC : à confirmer chez la personne qui l'a signalé.
+
+**Français** :
+
+```text
+- Plus rapide dans Outlook en répondant à un long fil de messages : seule votre réponse est vérifiée, plus l'historique cité en dessous.
+```
+
+**English** :
+
+```text
+- Faster in Outlook when replying to a long thread: only your reply is checked, not the quoted messages below it.
+```
+
 ## 0.7.2
 
 0.7.2 : corrections suite aux signalements, avec les moteurs de l'extension 1.5.6 (signalements #63, #65, #67, #68, #70 à #74).

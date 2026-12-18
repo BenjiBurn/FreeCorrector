@@ -142,8 +142,12 @@ namespace FreeCorrector
 
             static List<Rect> Rects(UIA.IUIAutomationTextRange range)
             {
-                var a = range.GetBoundingRectangles() as double[];
                 var boxes = new List<Rect>();
+                double[]? a;
+                // Text far out of view: rich edit controls fail (E_UNEXPECTED). No box
+                // then; the error used to start everything over (read, check, place).
+                try { a = range.GetBoundingRectangles() as double[]; }
+                catch (COMException) { return boxes; }
                 for (var k = 0; a != null && k + 3 < a.Length; k += 4)
                     if (a[k + 2] > 0 && a[k + 3] > 0) boxes.Add(new Rect(a[k], a[k + 1], a[k + 2], a[k + 3]));
                 return boxes;
