@@ -8,6 +8,7 @@
 - « to avoid capthas » proposait « capt has » : « captha(s) », « capcha(s) », « catpcha(s) » proposent maintenant « captcha(s) », accepté en minuscules (« captchas » était souligné pour la majuscule). Signalement #75 (app Windows 0.7.2).
 - « Fernanda shared » : un prénom inconnu en début de phrase suivi de « shared », « sent », « asked », « added », « posted »… n'est plus souligné (« Fernando »). Signalement #76 (Chrome 1.5.6).
 - « Accès portail avenue Leclerc » : « avenue » n'est plus accordé avec le nom d'avant (« avenu ») quand il commence une adresse (avenue, allée, place, rue… suivie d'un nom). Signalement #77 (Firefox 1.5.6).
+- « if you regift something » proposait « regret » : « regift » (offrir à quelqu'un un cadeau qu'on a reçu) et ses formes (regifts, regifted, regifting, regifter) ne sont plus soulignés. Signalement #78 (Chrome 1.5.6).
 - TinyMCE 3 (2009, encore sur de vieux sites, souvent avec jQuery) : rien n'était corrigé. Son corps d'éditeur s'appelle `.mceContentBody` (`.mce-content-body` depuis TinyMCE 4, seule classe ajoutée en 1.5.1) et il coupe aussi le correcteur du navigateur (`spellcheck="false"`). Ajouté à `PROSE_EDITORS` (content/main.js). Testé dans Edge avec le TinyMCE 3.2.7 + jQuery 1.8.3 d'un ami de l'utilisateur : fautes soulignées, « pome » → « pomme » repris par `getContent()`.
 
 ## 1.5.6

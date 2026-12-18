@@ -80,6 +80,8 @@ self.FC_INFORMAL_WORDS = new Set([
   "lowkey", "highkey", "fam", "bougie", "rizz", "sus", "yeet", "adulting", "hangry", "bestie", "besties", "selfie", "selfies", "vibe", "vibes", "vibing", "ghosted", "ghosting",
   "venmo", "venmoed", "doordash", "grubhub", "instacart", "postmates", "lyft", "zelle", "airbnb", "peloton", "chipotle", "tiktok", "snapchat", "insta", "hulu", "etsy",
   "shoutout", "shoutouts", "rebook", "rebooked", "rebooking", "preorder", "preorders", "preordered", "prebook", "prebooked", "unsubscribe", "unsubscribed", "onboarded", "upskilling", "reskilling",
+  // "if you regift something": passing on a present you received
+  "regift", "regifts", "regifted", "regifting", "regifter", "regifters",
 ]);
 
 // Phrases English borrows whole from French, Italian or Latin ("déjà vu",

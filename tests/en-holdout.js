@@ -103,4 +103,10 @@ module.exports = [
   ["Fernanda shared the document with the team.", null, null],
   ["Fernanda sent the slides yesterday.", null, null],
   ["Teh shared document is here.", "Teh", "The"],
+  // Signalé depuis Chrome 1.5.6 : « regift » proposait « regret » (phrase reprise avec « one of
+  // two ways », l'original ayant une autre faute : « go on of two ways »).
+  ["One major disadvantage about regifting is that if you regift something it can go one of two ways.", null, null],
+  ["She regifted the vase to her cousin.", null, null],
+  ["He regifts everything he gets.", null, null],
+  ["Please regsiter before Friday.", "regsiter", "register"],
 ];
