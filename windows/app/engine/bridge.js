@@ -4,7 +4,7 @@
 // gets { id, … } back; the settings live in this origin's localStorage,
 // shared with the settings window (options/options.html).
 
-/* global fcEngineCheck, fcEngineWarmup, fcGetSettings, fcSetSettings, fcRuleKey, fcOnEnginesIdle: writable */
+/* global fcEngineCheck, fcEngineWarmup, fcGetSettings, fcSetSettings, fcRuleKey, fcUnderlineLook, fcOnEnginesIdle: writable */
 
 (() => {
   // engine/sentence-rules.js: shown only when the setting is on (the
@@ -37,7 +37,12 @@
       }
       return {};
     },
-    getSettings: async () => ({ settings: await fcGetSettings() }),
+    // underlineLook: the colours, line and width of "Apparence du soulignement"
+    // (fcUnderlineLook, lib/settings.js), for the app's underlines and cards.
+    getSettings: async () => {
+      const settings = await fcGetSettings();
+      return { settings: { ...settings, underlineLook: fcUnderlineLook(settings) } };
+    },
     setSettings: async ({ patch }) => {
       await fcSetSettings(patch ?? {});
       return {};

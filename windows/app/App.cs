@@ -118,6 +118,9 @@ namespace FreeCorrector
             card.Report = match => { if (watcher.Text is { } text) Reports.Open(text, match); };
             var settings = await engine.GetSettingsAsync();
             Theme.Mode = ThemeOf(settings);
+            Theme.Underline(settings);
+            // "Apparence du soulignement" changed: the same marks, drawn again.
+            Theme.UnderlineChanged += () => app.Dispatcher.BeginInvoke(() => overlay.Draw(marks));
             watcher.Enabled = settings.GetProperty("enabled").GetBoolean();
             watcher.Start();
             FollowMouse(card, () => marks);
@@ -193,7 +196,8 @@ namespace FreeCorrector
             {
                 var now = await engine.GetSettingsAsync();
                 Theme.Mode = ThemeOf(now);
-                Log.Write($"settings changed: enabled {now.GetProperty("enabled")}, picky {now.GetProperty("picky")}");
+                Theme.Underline(now);
+                Log.Write($"settings changed: enabled {now.GetProperty("enabled")}, picky {now.GetProperty("picky")}, underline {Theme.Line} {Theme.Width}");
                 Show(now);
                 watcher.Recheck();
             };

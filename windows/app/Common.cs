@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Media;
@@ -55,12 +56,36 @@ namespace FreeCorrector
         public static bool Dark => Mode == "dark" || (Mode != "light" && Registry.GetValue(
             @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", 1) is int light && light == 0);
 
-        public static Brush Category(string category) => Freeze(category switch
+        // "Apparence du soulignement" (options): the colour of each category, the
+        // line ("solid", "wavy", "dotted", "dashed") and its width (1 to 3), from
+        // the engines' fcUnderlineLook (engine/bridge.js). Set at start and whenever
+        // the settings change (App.cs); the overlay then draws again.
+        public static Brush Category(string category) => category switch
         {
-            "spelling" => "#e5484d",
-            "grammar" => "#f5a524",
-            _ => "#3b82f6",
-        });
+            "spelling" => spelling,
+            "grammar" => grammar,
+            _ => style,
+        };
+        public static string Line { get; private set; } = "solid";
+        public static double Width { get; private set; } = 2;
+        public static event Action? UnderlineChanged;
+        static Brush spelling = Freeze("#e5484d"), grammar = Freeze("#f5a524"), style = Freeze("#3b82f6");
+
+        public static void Underline(JsonElement settings)
+        {
+            if (!settings.TryGetProperty("underlineLook", out var look) || look.ValueKind != JsonValueKind.Object) return;
+            try
+            {
+                var colors = look.GetProperty("colors");
+                spelling = Freeze(colors.GetProperty("spelling").GetString()!);
+                grammar = Freeze(colors.GetProperty("grammar").GetString()!);
+                style = Freeze(colors.GetProperty("style").GetString()!);
+                Line = look.GetProperty("line").GetString() ?? "solid";
+                Width = Math.Clamp(look.GetProperty("width").GetDouble(), 1, 3);
+            }
+            catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException) { }
+            UnderlineChanged?.Invoke();
+        }
 
         public static Brush Background => Dark ? DarkBackground : LightBackground;
         public static Brush Border => Dark ? DarkBorder : LightBorder;
