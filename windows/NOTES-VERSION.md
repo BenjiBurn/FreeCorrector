@@ -4,9 +4,13 @@
 dans le champ « Nouveautés de cette version » de la fiche, en français et en anglais
 (1500 caractères au maximum chacune).
 
-## 0.7.3 (prochaine version, pas encore publiée)
+## 0.8.0
 
-Signalé de vive voix (2026-12-18) : l'app fait ramer Outlook de bureau en répondant à de gros mails (réponses de réponses).
+0.8.0 : l'« Apparence du soulignement » de l'extension 1.6.0, Outlook plus rapide sur les longs fils, et les moteurs de l'extension 1.6.0 (signalements #75 à #79).
+
+**Apparence du soulignement** (pour nous) : la section des Réglages (la page d'options de l'extension) agit maintenant sur l'app. `engine/bridge.js` ajoute `underlineLook` (`fcUnderlineLook`) aux réglages, `Theme.Underline` (Common.cs) en tire les couleurs, le trait et l'épaisseur, et l'overlay redessine les marques à chaque changement ; la pastille de la bulle suit les couleurs. Trait continu, ondulé (la vague d'avant, plus large en « Épais »), pointillé (points ronds) ou tirets, de 1 à 3 px. **Par défaut, un trait continu de 2 px comme dans l'extension**, au lieu de la vague fine des versions précédentes. Testé : réglage changé dans la fenêtre Réglages (pilotée par CDP) → journal « underline dotted 3 » ; rendu des 12 combinaisons hors écran (RenderTargetBitmap).
+
+**Outlook** : signalé de vive voix (2026-12-18), l'app faisait ramer Outlook de bureau en répondant à de gros mails (réponses de réponses).
 
 **Détail** (pour nous) : `Watcher.cs` lisait jusqu'à 20 000 caractères toutes les 150 ms, historique cité compris, et à chaque frappe recherchait depuis le début du document chacune des 80 marques au plus situées après le curseur (celles de l'historique). Maintenant :
 - le texte s'arrête à l'en-tête du message cité (« De : … / Envoyé : … », « From: … / Sent: … », « -----Original Message----- », « Le … a écrit : », « On … wrote: ») : seule la réponse est vérifiée et soulignée ;
@@ -18,13 +22,19 @@ Testé avec `--probe` dans WordPad sur un fil de 40 messages cités : 100 caract
 **Français** :
 
 ```text
+- Nouveau : choisissez l'apparence du soulignement dans les Réglages : couleurs (dont une palette adaptée au daltonisme), trait continu, ondulé, pointillé ou en tirets, épaisseur. Le trait est maintenant continu par défaut ; pour retrouver la vague, choisissez « Ondulé ».
 - Plus rapide dans Outlook en répondant à un long fil de messages : seule votre réponse est vérifiée, plus l'historique cité en dessous.
+- Moins de fausses alertes, grâce à vos signalements : « captchas », « avenue » dans une adresse, « regift »… Et « Même » est proposé pour « Meme ».
+Merci pour vos signalements !
 ```
 
 **English** :
 
 ```text
+- New: choose how mistakes are underlined in the Settings: colours (including a palette suited to colour blindness), solid, wavy, dotted or dashed line, thickness. The line is now solid by default; to get the wave back, choose "Wavy".
 - Faster in Outlook when replying to a long thread: only your reply is checked, not the quoted messages below it.
+- Fewer false alarms, thanks to your reports: "regift", "captchas", a first name at the start of a sentence ("Fernanda shared")…
+Thank you for your reports!
 ```
 
 ## 0.7.2
