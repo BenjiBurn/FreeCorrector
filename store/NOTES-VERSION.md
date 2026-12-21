@@ -1,10 +1,47 @@
 # Notes de version à coller dans les stores
 
-## 1.5.7 (prochaine version, pas encore publiée)
+## 1.6.0
+
+1.6.0 : Firefox, Chrome et Thunderbird (même numéro partout). Nouveau réglage « Apparence du soulignement » (d'où 1.6 et pas 1.5.7), signalements #75 à #79, TinyMCE 3. App Windows 0.8.0 avec les mêmes moteurs et le même réglage.
+
+**Français, Firefox et Thunderbird** (« Notes de version » ; Thunderbird : à coller à la main, sans la ligne TinyMCE ; Chrome : rien à saisir) :
+
+```text
+• Nouveau : choisissez l’apparence du soulignement dans les options : couleurs (dont une palette adaptée au daltonisme), trait continu, ondulé, pointillé ou en tirets, épaisseur.
+• Moins de fausses alertes, grâce à vos signalements : « captchas », « avenue » dans une adresse, « regift », un prénom en début de phrase (« Fernanda shared »)…
+• Meilleures suggestions : « Même » pour « Meme », « captchas » pour « capthas ».
+• Les éditeurs TinyMCE 3, encore présents sur certains sites, sont maintenant vérifiés.
+Merci pour vos signalements !
+```
+
+**English** (Firefox and Thunderbird if an English field is offered):
+
+```text
+• New: choose how mistakes are underlined in the options: colours (including a palette suited to colour blindness), solid, wavy, dotted or dashed line, thickness.
+• Fewer false alarms, thanks to your reports: "regift", a first name at the start of a sentence ("Fernanda shared"), "captchas", "avenue" in a French address…
+• Better suggestions: "captchas" for "capthas", and "Même" for "Meme" in French.
+• TinyMCE 3 editors, still found on some websites, are now checked.
+Thank you for your reports!
+```
+
+**Notes aux testeurs** (Firefox et Thunderbird, en anglais) :
+
+```text
+No account or login is needed. Everything runs locally (CSP connect-src 'self'): no network requests, no data collected, no remote code. Our own code is neither minified nor bundled; the engines in vendor/ are unmodified copies of Grammalecte 2.3.0 and harper.js 2.10.0 (see NOTE_FOR_REVIEWERS.md).
+
+1.6.0 adds no permission.
+- New "Underline style" section in the options page (options/options.html, options/options.js): colours, line and width, stored with the other settings in storage.local (underlineColors, underlineCustom, underlineLine, underlineWidth; lib/settings.js, fcUnderlineLook). content/ui.js and content/styles.js apply them through CSS custom properties; in rich fields the wavy line is drawn with CSS gradients (no data: URL, so no page CSP issue). In Thunderbird, the compose window's CSS Custom Highlight stylesheet is regenerated with them.
+- content/main.js: TinyMCE 3's editor body (class mceContentBody) is checked even though it carries spellcheck="false", like TinyMCE 4+ (.mce-content-body) since 1.5.1.
+- Checking rules: engine/english-rules.js, engine/english.js, engine/informal.js, engine/grammalecte-worker.js.
+
+Build: download https://github.com/BenjiBurn/FreeCorrector/archive/refs/tags/v1.6.0.zip, run "node scripts/build.js firefox" (or "thunderbird"; Node.js 18+, no dependencies), output in dist/freecorrector-1.6.0-firefox.zip (or -thunderbird.zip).
+
+To test: in the options, under "Underline style", choose "Dotted" and "Thick", then type "Ils peut venir demain." in any text field (in Thunderbird: in the body of a new message): "peut" is underlined with thick dots.
+```
 
 **Détail des changements** (pour nous) :
 
-- Nouveau, discret : « Apparence du soulignement » dans les options (section sous le thème, ouverte par défaut et repliable). Couleurs par défaut, adaptées au daltonisme (Okabe-Ito : vermillon, bleu, pourpre) ou personnalisées ; trait continu, ondulé, pointillé ou tirets ; épaisseur fine, normale ou épaisse. Suivi partout : champs simples, champs riches (vague dessinée en dégradés CSS), Google Docs, Thunderbird (surlignages CSS), pastille du compteur, liste de la page Correcteur. Rien à choisir à l'installation. Pas dans l'app Windows (soulignements dessinés par l'app).
+- Nouveau, discret : « Apparence du soulignement » dans les options (section sous le thème, ouverte par défaut et repliable). Couleurs par défaut, adaptées au daltonisme (Okabe-Ito : vermillon, bleu, pourpre) ou personnalisées ; trait continu, ondulé, pointillé ou tirets ; épaisseur fine, normale ou épaisse. Suivi partout : champs simples, champs riches (vague dessinée en dégradés CSS), Google Docs, Thunderbird (surlignages CSS), pastille du compteur, liste de la page Correcteur, et l'app Windows 0.8.0 (son overlay). Rien à choisir à l'installation.
 - « to avoid capthas » proposait « capt has » : « captha(s) », « capcha(s) », « catpcha(s) » proposent maintenant « captcha(s) », accepté en minuscules (« captchas » était souligné pour la majuscule). Signalement #75 (app Windows 0.7.2).
 - « Fernanda shared » : un prénom inconnu en début de phrase suivi de « shared », « sent », « asked », « added », « posted »… n'est plus souligné (« Fernando »). Signalement #76 (Chrome 1.5.6).
 - « Accès portail avenue Leclerc » : « avenue » n'est plus accordé avec le nom d'avant (« avenu ») quand il commence une adresse (avenue, allée, place, rue… suivie d'un nom). Signalement #77 (Firefox 1.5.6).
