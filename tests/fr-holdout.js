@@ -454,4 +454,10 @@ module.exports = [
   ["Accès portail avenue de la République", null, null],
   ["Parking allée des Tilleuls", null, null],
   ["Le chemin avenue est fermé.", "avenue", "avenu"],
+  // Signalé depuis l'extension (1.5.6) : « Meme » sans accent proposait l'ordinal romain « Mᵉ » au lieu de « Même ».
+  ["Meme sur le brancard il a gardé sa casquette", "Meme", "Même"],
+  ["Memes causes, mêmes effets.", "Memes", "Mêmes"],
+  ["Ce Mème est drôle.", null, null],
+  ["Les Mèmes du jour circulent vite.", null, null],
+  ["Le Veme siècle.", "Veme", "Vᵉ"],
 ];

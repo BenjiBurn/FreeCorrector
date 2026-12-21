@@ -931,6 +931,8 @@ function checkParagraph(paragraph) {
         });
       }
     }
+    // "Meme sur le brancard" -> Même, not the roman ordinal "Mᵉ" (1000th); "un Mème" is a word.
+    if (/typo_ordinaux/.test(m.ruleId) && /^m[eè]mes?$/i.test(m.word)) continue;
     // "la 1ere", "le 2eme": the ordinal ("1ʳᵉ") is the fix, not the letters after the digit ("ere" -> erre).
     if (/typo_ordinaux/.test(m.ruleId)) {
       for (let k = spelling.length - 1; k >= 0; k--) if (overlaps(spelling[k], m)) spelling.splice(k, 1);
