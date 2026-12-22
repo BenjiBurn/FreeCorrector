@@ -4,6 +4,26 @@
 dans le champ « Nouveautés de cette version » de la fiche, en français et en anglais
 (1500 caractères au maximum chacune).
 
+## 0.8.1
+
+0.8.1 : la version du Store se met à jour toute seule (Microsoft Store seulement ; l'installateur du site reste en 0.8.0, rien ne change pour lui).
+
+**Détail** (pour nous) : signalé le 2026-12-22, le Store affichait « Erreur » au lieu d'installer la 0.8.0 ; il a fallu cliquer sur « Mettre à jour ». Windows ne remplace pas les fichiers d'un paquet en cours d'exécution (0x80073D02) et l'app tourne en permanence. `StoreUpdates.cs` : une fois par jour, après 3 minutes sans clavier ni souris, `StoreContext.GetAppAndOptionalStorePackageUpdatesAsync` puis `TrySilentDownloadAndInstallStorePackageUpdatesAsync` ; Windows ferme l'app et la relance (`RegisterApplicationRestart`). Si le Store ne peut pas le faire en silence : une notification et « Mettre à jour FreeCorrector » en haut du menu (dialogue du Store, sinon sa page Téléchargements). Testé avec l'identité du paquet installé (Invoke-CommandInDesktopPackage) : « store update: none » ; l'installation silencieuse ne se vérifiera qu'au passage 0.8.1 → suivante.
+
+**Français** :
+
+```text
+- FreeCorrector se met maintenant à jour tout seul. Jusqu'ici, le Microsoft Store pouvait afficher « Erreur » au lieu d'installer la nouvelle version, parce que FreeCorrector est toujours ouvert. Désormais, l'app installe elle-même ses mises à jour, une fois par jour quand vous n'êtes pas devant le clavier, et redémarre aussitôt.
+Merci à la personne qui nous l'a signalé !
+```
+
+**English** :
+
+```text
+- FreeCorrector now updates itself. Until now, the Microsoft Store could show "Error" instead of installing the new version, because FreeCorrector is always running. From now on, the app installs its own updates, once a day while you are away from the keyboard, and restarts right away.
+Thank you to the person who reported it!
+```
+
 ## 0.8.0
 
 0.8.0 : l'« Apparence du soulignement » de l'extension 1.6.0, Outlook plus rapide sur les longs fils, et les moteurs de l'extension 1.6.0 (signalements #75 à #79).

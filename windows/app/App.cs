@@ -276,6 +276,29 @@ namespace FreeCorrector
             };
             Updates.Start();
 
+            // The Store's copy (StoreUpdates.cs) installs its updates silently; when the
+            // Store cannot, the same item and one notification, whose click installs it.
+            Forms.ToolStripMenuItem? storeItem = null;
+            async void InstallStoreUpdate()
+            {
+                balloonClick = () => { };
+                await StoreUpdates.InstallAsync();
+                if (StoreUpdates.Newer == null && storeItem != null) { menu.Items.Remove(storeItem); storeItem = null; }
+            }
+            StoreUpdates.Found += () =>
+            {
+                if (storeItem != null) return;
+                storeItem = new Forms.ToolStripMenuItem(L.T($"Mettre à jour FreeCorrector ({StoreUpdates.Newer})", $"Update FreeCorrector ({StoreUpdates.Newer})"))
+                    { Font = new System.Drawing.Font(menu.Font, System.Drawing.FontStyle.Bold) };
+                storeItem.Click += (_, _) => InstallStoreUpdate();
+                menu.Items.Insert(0, storeItem);
+                balloonClick = InstallStoreUpdate;
+                tray.ShowBalloonTip(15000, L.T("Nouvelle version de FreeCorrector", "New FreeCorrector version"),
+                    L.T($"FreeCorrector {StoreUpdates.Newer} est disponible. Cliquez ici pour le mettre à jour.",
+                        $"FreeCorrector {StoreUpdates.Newer} is available. Click here to update it."), Forms.ToolTipIcon.Info);
+            };
+            StoreUpdates.Start();
+
             // "Leave a review" (Review.cs): an item at the top of the menu once
             // enough fixes were made, and a notification the first time (and once more).
             Forms.ToolStripMenuItem? reviewItem = null;
