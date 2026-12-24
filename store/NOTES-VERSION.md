@@ -1,5 +1,11 @@
 # Notes de version à coller dans les stores
 
+## 1.6.1 (prochaine version, pas encore publiée)
+
+**Détail des changements** (pour nous) :
+
+- « nous sommes arrivés l'année dernière » proposait « arrivé » (et « arrivé » proposait « arrivés ») : « nous / vous » sujet n'est plus pris pour un pronom réfléchi (« nous sommes devenus des amis »), et une date après le participe n'est plus prise pour un complément d'objet (« elle s'est mariée l'année dernière »). « Nous nous sommes lavés les mains » reste corrigé. Signalement #80 (Firefox 1.6.0).
+
 ## 1.6.0
 
 1.6.0 : Firefox, Chrome et Thunderbird (même numéro partout). Nouveau réglage « Apparence du soulignement » (d'où 1.6 et pas 1.5.7), signalements #75 à #79, TinyMCE 3. App Windows 0.8.0 avec les mêmes moteurs et le même réglage.

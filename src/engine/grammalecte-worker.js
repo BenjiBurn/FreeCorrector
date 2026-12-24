@@ -904,6 +904,9 @@ function checkParagraph(paragraph) {
     // "Elle s’est fait mal", "elle s’est fait opérer": "fait" stays invariable.
     if (m.word === "fait" && /ppas/.test(m.ruleId) &&
         /^\s+(mal|\p{L}+(er|ir|re))(?!\p{L})/u.test(paragraph.slice(err.nEnd))) continue;
+    // "Elles se sont vues la veille", "nous nous sommes mariés l’été dernier": a time phrase, not the object.
+    if (/ppas_pron_pluriel_se_être_ppas/.test(m.ruleId) && /est le COD/.test(m.message) &&
+        /^\s+(les?\s+|la\s+|l['’]\s*)(an|années?|mois|semaines?|week-end|jours?|lendemain|surlendemain|veille|avant-veille|matin|soir|nuit|après-midi|été|hiver|automne|printemps|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)(?![\p{L}-])/iu.test(paragraph.slice(err.nEnd))) continue;
     if (/neg_ne_manquant/.test(m.ruleId)) {
       // "il avance pas à pas": "pas" is a noun there.
       if (/^\s+pas\s+à\s+pas/.test(paragraph.slice(err.nEnd))) continue;

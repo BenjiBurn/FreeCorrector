@@ -994,11 +994,15 @@ function fcCustomRules(paragraph, spellChecker, existing) {
     }
 
     // "Elles se sont parlées", "elle s’est lavée les mains" -> invariable participle
+    // ("nous sommes arrivés l’année dernière": a lone "nous" / "vous" is the subject, not a reflexive.)
     if (/^(sont|est|suis|es|sommes|êtes|étaient|était|étions)$/.test(prevLower) && prev2 && /^(se|s’|me|m’|te|t’|nous|vous)$/.test(prev2.lower) &&
+        !(/^(sommes|êtes|étions)$/.test(prevLower) && tokens[i - 3]?.lower !== prev2.lower) &&
         isPpas(t) && !fcHas(morph(t), /:Q(:A)?:m:[si]/)) {
       const lemma = morph(t).find((m) => /:Q/.test(m))?.match(/^>([^/]+)\//)?.[1] ?? "";
       const indirect = /^(parler|téléphoner|sourire|succéder|plaire|déplaire|complaire|ressembler|mentir|nuire|suffire|écrire|dire|demander|répondre|parler|rire|convenir|survivre)$/.test(lemma);
       const objectAfter = next && /^(les|la|le|l’|un|une|des|ses|sa|son|leurs|leur)$/.test(next.lower) && next2 && fcHas(morph(next2), /:N/) &&
+        // "Elle s’est mariée l’année dernière": a time phrase, not an object.
+        !(/^(les|la|le|l’)$/.test(next.lower) && /^(an|année|années|mois|semaine|semaines|week-end|jour|jours|lendemain|surlendemain|veille|avant-veille|matin|soir|nuit|après-midi|été|hiver|automne|printemps|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/.test(next2.lower)) &&
         !/^(que|qu’|où|dont|ainsi|alors)$/.test(tokens[i - 3]?.lower ?? "");
       if (indirect || objectAfter) {
         const form = String(suggVerbPpas(t.lower, ":m:s") || "").split("|").filter(Boolean)[0];

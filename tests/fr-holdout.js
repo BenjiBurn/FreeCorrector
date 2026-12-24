@@ -460,4 +460,14 @@ module.exports = [
   ["Ce Mème est drôle.", null, null],
   ["Les Mèmes du jour circulent vite.", null, null],
   ["Le Veme siècle.", "Veme", "Vᵉ"],
+  // Signalé depuis l'extension (1.6.0) : « nous sommes arrivés l'année dernière » proposait « arrivé » (et « arrivé » proposait « arrivés »).
+  ["Effectivement, nous sommes arrivé l'année dernière.", "arrivé", "arrivés"],
+  ["Effectivement, nous sommes arrivés l'année dernière.", null, null],
+  ["Vous êtes partis la semaine dernière.", null, null],
+  ["Nous sommes devenus des amis.", null, null],
+  ["Elle s'est mariée l'année dernière.", null, null],
+  ["Nous nous sommes mariés l'été dernier.", null, null],
+  ["Elles se sont vues la veille.", null, null],
+  ["Nous nous sommes lavés les mains.", "lavés", "lavé"],
+  ["Elle s'est lavée les mains.", "lavée", "lavé"],
 ];
