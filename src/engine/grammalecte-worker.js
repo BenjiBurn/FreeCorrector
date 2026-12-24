@@ -907,6 +907,13 @@ function checkParagraph(paragraph) {
     // "Elles se sont vues la veille", "nous nous sommes mariés l’été dernier": a time phrase, not the object.
     if (/ppas_pron_pluriel_se_être_ppas/.test(m.ruleId) && /est le COD/.test(m.message) &&
         /^\s+(les?\s+|la\s+|l['’]\s*)(an|années?|mois|semaines?|week-end|jours?|lendemain|surlendemain|veille|avant-veille|matin|soir|nuit|après-midi|été|hiver|automne|printemps|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)(?![\p{L}-])/iu.test(paragraph.slice(err.nEnd))) continue;
+    // "Ma sœur et moi nous sommes lavé les mains", "lui et moi nous sommes téléphoné": after
+    // "X et moi", "nous" is the reflexive, not the subject; with an object after, or "se parler",
+    // the participle stays invariable (our rule in rules.js says the opposite of Grammalecte's).
+    if (/ppas_(nous|vous)_verbe_état/.test(m.ruleId) &&
+        /(?:\b(?:et|ni)\s+(?:moi|toi|lui|elle|eux|elles)|\b(?:moi|toi)\s+(?:et|ni)\s+\p{L}+)\s+(?:nous|vous)\s+\p{L}+\s+$/iu.test(paragraph.slice(0, err.nStart)) &&
+        (/^\s+(les?\s+|la\s+|l['’]\s*|un\s+|une\s+|des\s+|ses\s+|sa\s+|son\s+|leurs?\s+|mes\s+|nos\s+|vos\s+)(?!(an|années?|mois|semaines?|week-end|jours?|lendemain|surlendemain|veille|avant-veille|matin|soir|nuit|après-midi|été|hiver|automne|printemps|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)(?![\p{L}-]))\p{L}/iu.test(paragraph.slice(err.nEnd)) ||
+         /^(parlé|téléphoné|souri|succédé|plu|déplu|complu|ressemblé|menti|nui|suffi|écrit|dit|demandé|répondu|ri|convenu|survécu)$/i.test(m.word))) continue;
     if (/neg_ne_manquant/.test(m.ruleId)) {
       // "il avance pas à pas": "pas" is a noun there.
       if (/^\s+pas\s+à\s+pas/.test(paragraph.slice(err.nEnd))) continue;

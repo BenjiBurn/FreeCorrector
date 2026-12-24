@@ -470,4 +470,14 @@ module.exports = [
   ["Elles se sont vues la veille.", null, null],
   ["Nous nous sommes lavés les mains.", "lavés", "lavé"],
   ["Elle s'est lavée les mains.", "lavée", "lavé"],
+  // Limite de la correction du #80 : après « X et moi », « nous » est le pronom réfléchi, pas le sujet.
+  ["Marie et moi nous sommes lavés les mains.", "lavés", "lavé"],
+  ["Mon frère et moi nous sommes parlés hier.", "parlés", "parlé"],
+  ["Toi et Paul vous êtes lavés les mains.", "lavés", "lavé"],
+  ["Ma sœur et moi nous sommes lavé les mains.", null, null],
+  ["Lui et moi nous sommes téléphoné.", null, null],
+  ["Toi et moi nous sommes vus hier.", null, null],
+  ["Marie et moi, nous sommes arrivés l'année dernière.", null, null],
+  ["Marie et moi nous sommes arrivé la semaine dernière.", "arrivé", "arrivés"],
+  ["Ma sœur et moi nous sommes lavé.", "lavé", "lavés"],
 ];

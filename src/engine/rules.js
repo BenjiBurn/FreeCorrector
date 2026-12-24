@@ -994,9 +994,14 @@ function fcCustomRules(paragraph, spellChecker, existing) {
     }
 
     // "Elles se sont parlées", "elle s’est lavée les mains" -> invariable participle
-    // ("nous sommes arrivés l’année dernière": a lone "nous" / "vous" is the subject, not a reflexive.)
+    // ("nous sommes arrivés l’année dernière": a lone "nous" / "vous" is the subject, not a reflexive;
+    // but after a subject made of "et" + a pronoun, it is the reflexive: "Marie et moi nous sommes
+    // lavé les mains", "toi et Paul vous êtes parlé". With a comma, the subject again: "Marie et moi, nous sommes…")
     if (/^(sont|est|suis|es|sommes|êtes|étaient|était|étions)$/.test(prevLower) && prev2 && /^(se|s’|me|m’|te|t’|nous|vous)$/.test(prev2.lower) &&
-        !(/^(sommes|êtes|étions)$/.test(prevLower) && tokens[i - 3]?.lower !== prev2.lower) &&
+        !(/^(sommes|êtes|étions)$/.test(prevLower) && tokens[i - 3]?.lower !== prev2.lower &&
+          !(/^(et|ni)$/.test(tokens[i - 4]?.lower ?? "") &&
+            (/^(moi|toi|lui|elle|eux|elles)$/.test(tokens[i - 3]?.lower ?? "") ||
+             /^(moi|toi)$/.test(tokens[i - 5]?.lower ?? "") && /^\p{L}/u.test(tokens[i - 3]?.text ?? "")))) &&
         isPpas(t) && !fcHas(morph(t), /:Q(:A)?:m:[si]/)) {
       const lemma = morph(t).find((m) => /:Q/.test(m))?.match(/^>([^/]+)\//)?.[1] ?? "";
       const indirect = /^(parler|téléphoner|sourire|succéder|plaire|déplaire|complaire|ressembler|mentir|nuire|suffire|écrire|dire|demander|répondre|parler|rire|convenir|survivre)$/.test(lemma);

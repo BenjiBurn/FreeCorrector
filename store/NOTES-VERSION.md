@@ -4,7 +4,7 @@
 
 **Détail des changements** (pour nous) :
 
-- « nous sommes arrivés l'année dernière » proposait « arrivé » (et « arrivé » proposait « arrivés ») : « nous / vous » sujet n'est plus pris pour un pronom réfléchi (« nous sommes devenus des amis »), et une date après le participe n'est plus prise pour un complément d'objet (« elle s'est mariée l'année dernière »). « Nous nous sommes lavés les mains » reste corrigé. Signalement #80 (Firefox 1.6.0).
+- « nous sommes arrivés l'année dernière » proposait « arrivé » (et « arrivé » proposait « arrivés ») : « nous / vous » sujet n'est plus pris pour un pronom réfléchi (« nous sommes devenus des amis »), et une date après le participe n'est plus prise pour un complément d'objet (« elle s'est mariée l'année dernière »). « Nous nous sommes lavés les mains » reste corrigé, et aussi avec un sujet du type « Marie et moi nous sommes lavés les mains » (→ « lavé ») ; « Ma sœur et moi nous sommes lavé les mains » n’est plus souligné à tort par Grammalecte. Signalement #80 (Firefox 1.6.0).
 
 ## 1.6.0
 
