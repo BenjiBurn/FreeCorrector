@@ -635,6 +635,11 @@ function checkParagraph(paragraph) {
     // "Pour 7 €, tarif plancher (hors promo), …": "plancher" is the noun in apposition
     // ("prix plancher", "taux plancher"), not an infinitive for "planché".
     if (/conf_start_nom_ppas/.test(m.ruleId) && /^plancher$/i.test(m.word)) continue;
+    // "au niveau des allèges de fenêtres": the wall under a window, a noun the dictionary only
+    // knows as a verb. After a determiner (and a number), "d'" or "à"; "il les allèges" and
+    // "les menus allèges" come from other rules and stay underlined.
+    if (/conf_déterminant_plur_verbe|conj_2s_sans_sujet|conf_de_vconj|conf_a_à_verbe/.test(m.ruleId) && /^allèges$/i.test(m.word) &&
+        /(^|[^\p{L}])((les|des|aux|ces|mes|tes|ses|nos|vos|leurs|quelques|plusieurs)\s+((deux|trois|quatre|cinq|six|\d+)\s+)?|(deux|trois|quatre|cinq|six|\d+|à|de)\s+|d['’])$/iu.test(paragraph.slice(0, err.nStart))) continue;
     // "Bien arrivée à Marseille, il fait beau": the participle comes before the
     // "il" of the next clause and belongs to the writer, not to it.
     if (/ppas_adj_accord_il/.test(m.ruleId) && !/(^|[^\p{L}])ils?(?![\p{L}'’])/iu.test(paragraph.slice(0, err.nStart))) continue;

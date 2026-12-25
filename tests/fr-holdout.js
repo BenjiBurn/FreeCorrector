@@ -480,4 +480,10 @@ module.exports = [
   ["Marie et moi, nous sommes arrivés l'année dernière.", null, null],
   ["Marie et moi nous sommes arrivé la semaine dernière.", "arrivé", "arrivés"],
   ["Ma sœur et moi nous sommes lavé.", "lavé", "lavés"],
+  // Signalé depuis Firefox (1.6.0) : « allèges », le nom d'architecture (mur sous une fenêtre), proposait « allégés ».
+  ["Un panneau de bois encastré au niveau des allèges de fenêtres.", null, null],
+  ["Les allèges sont en pierre.", null, null],
+  ["Les deux allèges sont en brique.", null, null],
+  ["Les panneaux d'allèges sont vitrés.", null, null],
+  ["Il les allèges.", "allèges", "allège"],
 ];
