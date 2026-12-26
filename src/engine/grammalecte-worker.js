@@ -189,6 +189,16 @@ function spellSuggestions(word, before = "") {
       return forms;
     }
   }
+  // "qu’àtous", "àla": the space after "à" left out. Not when "à" stands for the "a" of
+  // a word, with or without another accent: "àvoir" -> avoir, "àprès" -> après.
+  if (/^à\p{L}{2,}$/u.test(lower)) {
+    const rest = word.slice(1);
+    if (spellChecker.isValidToken(rest) && !spellChecker.isValidToken("a" + rest.toLowerCase())) {
+      const forms = [`${word[0]} ${rest}`];
+      forms.only = [...forms];
+      return forms;
+    }
+  }
   const phonetic = PHONETIC_VERBS.find(([re]) => re.test(lower));
   if (phonetic) {
     const forms = phonetic[1].map((f) => (word[0] === word[0].toUpperCase() ? f[0].toUpperCase() + f.slice(1) : f));

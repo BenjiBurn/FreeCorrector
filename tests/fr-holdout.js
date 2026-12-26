@@ -486,4 +486,12 @@ module.exports = [
   ["Les deux allèges sont en brique.", null, null],
   ["Les panneaux d'allèges sont vitrés.", null, null],
   ["Il les allèges.", "allèges", "allège"],
+  // Signalé depuis l'extension (1.6.0) : « àtous » (espace oubliée après « à ») proposait « atout ».
+  ["Joyeux Noël, Sandrine, ainsi qu'àtous ceux que tu aimes.", "àtous", "à tous"],
+  ["Je vais àla plage.", "àla", "à la"],
+  ["Il est parti àprès le repas.", "àprès", "après"],
+  ["Il faut àvoir du courage.", "àvoir", "avoir"],
+  ["Joyeux Noël, Sandrine, ainsi qu'à tous ceux que tu aimes.", null, null],
+  ["Merci à tous et à toutes.", null, null],
+  ["Il va à la plage après le repas.", null, null],
 ];
