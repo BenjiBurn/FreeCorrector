@@ -494,4 +494,12 @@ module.exports = [
   ["Joyeux Noël, Sandrine, ainsi qu'à tous ceux que tu aimes.", null, null],
   ["Merci à tous et à toutes.", null, null],
   ["Il va à la plage après le repas.", null, null],
+  // Signalé depuis Firefox (1.6.0) : « Noel » (Noël) passait pour un nom propre en milieu de phrase.
+  ["Noel", "Noel", "Noël"],
+  ["Je vous souhaite un joyeux Noel.", "Noel", "Noël"],
+  ["Les enfants attendent le père Noel.", "Noel", "Noël"],
+  ["Nous avons décoré le sapin de Noel.", "Noel", "Noël"],
+  ["Je vous souhaite un joyeux Noël.", null, null],
+  ["Le chanteur Noel Gallagher est en tournée.", null, null],
+  ["Liam est le frère de Noel.", null, null],
 ];

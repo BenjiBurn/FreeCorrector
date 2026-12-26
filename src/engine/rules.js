@@ -73,7 +73,20 @@ function fcMissingCapitalAccent(paragraph, start, word) {
   }
 }
 
+// "Joyeux Noel", "le père Noel", "un sapin de Noel": the holiday without its diaeresis, not
+// a name. Only after words that announce it: "le frère de Noel", "les chansons de Noel",
+// "mon père Noel" may be people, and so is a name that goes on ("le père Noel Dupont").
+const FC_BEFORE_CHRISTMAS = /(^|[^\p{L}])((?<!(^|[^\p{L}])[mts]on\s+)père|mère|(sapins?|marchés?|réveillons?|vacances|fêtes|veille|période|magie|bûches?|boules?|décorations?|guirlandes?|trêve)\s+de)\s+$/iu;
+
+function fcMissingChristmasAccent(paragraph, start, word) {
+  if (word !== "Noel") return false;
+  const before = paragraph.slice(Math.max(0, start - 40), start);
+  return /(^|[^\p{L}])joyeux\s+$/iu.test(before) ||
+    FC_BEFORE_CHRISTMAS.test(before) && !/^\s+\p{Lu}/u.test(paragraph.slice(start + word.length));
+}
+
 function fcLooksLikeProperNoun(paragraph, start, word) {
+  if (fcMissingChristmasAccent(paragraph, start, word)) return false;
   if (/\d/.test(word)) return true;
   if (word.length > 1 && word === word.toUpperCase()) return true;
   // Not a French word at all ("phở", "smörgåsbord"): typos keep French letters.
