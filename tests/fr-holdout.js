@@ -515,4 +515,16 @@ module.exports = [
   ["Le 1er a marqué des points.", null, null],
   ["Le premier a marqué un but, le dernier a perdu.", null, null],
   ["Il a marquer un but.", "marquer", "marqué"],
+  // Suite du #85 : « a » + infinitif, une seule correction (« à » ou le participe), plus jamais les deux.
+  ["Paul a marquer un but.", "marquer", "marqué"],
+  ["Le chat a manger la souris.", "manger", "mangé"],
+  ["Mon frère a réparer la voiture.", "réparer", "réparé"],
+  ["La réunion a durer deux heures.", "durer", "duré"],
+  ["Qui a casser le vase ?", "casser", "cassé"],
+  ["Un homme a voler mon sac.", "voler", "volé"],
+  ["J'ai une question a poser.", "a", "à"],
+  ["Une maison a vendre.", "a", "à"],
+  ["La lettre a envoyer est sur la table.", "a", "à"],
+  ["Un exercice a faire pour demain.", "a", "à"],
+  ["Tu as quelque chose a manger ?", "a", "à"],
 ];

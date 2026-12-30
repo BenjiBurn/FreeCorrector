@@ -1000,12 +1000,15 @@ function checkParagraph(paragraph) {
   // "les horaires son affichés" -> sont: the agreement Grammalecte wants with "son" ("affichés" -> affiché) goes too.
   const sonToSont = custom.filter((m) => m.ruleId === "FC_SONT" && /^son$/i.test(m.word));
   const afterSon = (m) => /gn_mon_ton_son/.test(m.ruleId) && sonToSont.some((o) => /^son\s+$/i.test(paragraph.slice(o.offset, m.offset)));
-  // "le 1er a marquer des points" -> à: the participle Grammalecte wants after "a" ("marquer" -> marqué) goes too.
-  // Only after a rank or "seul": in "le chat a manger la souris", the participle is the right fix.
-  const aToA = grammar.filter((m) => /conf_à_a_infinitif/.test(m.ruleId) && /^a$/i.test(m.word) &&
-    /(^|[^\p{L}\p{N}])(1ers?|1[eè]?res?|premiers?|premières?|derniers?|dernières?|seule?s?|\p{L}+ièmes?)\s+$/iu.test(paragraph.slice(0, m.offset)));
-  const afterA = (m) => /ppas/.test(m.ruleId) && aToA.some((o) => /^a\s+$/i.test(paragraph.slice(o.offset, m.offset)));
-  const notOverridden = (m) => !overriding.some((o) => overlaps(o, m)) && !afterOnt(m) && !afterMa(m) && !afterSon(m) && !afterA(m);
+  // "a" + infinitive: Grammalecte offers both "a" -> à and the infinitive -> participle, which
+  // applied together read "à marqué". Keep one: "le 1er à marquer", "Paul a marqué un but".
+  const aOrParticiple = new Set();
+  for (const a of grammar) {
+    if (!/conf_à_a_infinitif/.test(a.ruleId) || !/^a$/i.test(a.word)) continue;
+    const p = grammar.find((m) => /ppas/.test(m.ruleId) && m.offset > a.offset && /^a\s+$/i.test(paragraph.slice(a.offset, m.offset)));
+    if (p) aOrParticiple.add(fcAOrParticiple(paragraph, a.offset, p.offset + p.length) === "à" ? p : a);
+  }
+  const notOverridden = (m) => !overriding.some((o) => overlaps(o, m)) && !afterOnt(m) && !afterMa(m) && !afterSon(m) && !aOrParticiple.has(m);
   const reports = [...spelling.filter(notOverridden), ...grammar.filter(notOverridden), ...custom];
   // The "œ" hints come last: any other report on the word wins.
   const found = [...reports, ...ligatures.filter((l) => !reports.some((m) => overlaps(m, l)))]
@@ -1015,6 +1018,31 @@ function checkParagraph(paragraph) {
   if (paragraphCache.size >= PARAGRAPH_CACHE_SIZE) paragraphCache.clear();
   paragraphCache.set(paragraph, result);
   return result;
+}
+
+// "X a + infinitive", with both "à" and the participle on offer: "à" when the infinitive completes
+// a noun or a rank ("une question à poser", "le premier à marquer", "la lettre à envoyer est là"),
+// "ppas" when "a" is the verb of a subject ("Paul a marqué un but", "le chat a mangé la souris").
+function fcAOrParticiple(paragraph, aStart, verbEnd) {
+  const before = paragraph.slice(0, aStart);
+  const after = paragraph.slice(verbEnd);
+  if (/(^|[^\p{L}\p{N}])(1ers?|1[eè]?res?|premiers?|premières?|derniers?|dernières?|seule?s?|\p{L}+ièmes?)\s+$/iu.test(before)) return "à";
+  // A verb built with "à", maybe with its object: "n'hésitez pas à partager", "il aide LibreOffice à progresser".
+  if (/(^|[^\p{L}])(hésit|commenc|continu|apprend|appren|appri|aid|réussi|parvien|parvin|parven|invit|encourag|habitu|autoris|oblig|pouss|consacr|consist|renonc|se met|me met|te met|s['’]est mis|s['’]amus|pens)\p{L}*(\s+(pas|plus|jamais|bien|toujours|vraiment|beaucoup|encore|même|\p{Lu}[\p{L}-]*|les|nous|vous))?\s+$/iu.test(before)) return "à";
+  // A subject pronoun ("il a mangé", "qui a cassé"), not one after a preposition ("c'est à elle à choisir").
+  if (/(^|[^\p{L}])(?<!(à|pour|de|avec|chez|sans)\s+)(il|elle|on|qui|ça|ca|cela|ceci|chacun|chacune|personne|quelqu['’]un|tout le monde)\s+$/iu.test(before)) return "ppas";
+  // "est", "sont" next: the infinitive belongs to the noun ("la lettre à envoyer est sur la table").
+  if (/^\s+(est|sont|était|étaient|sera|seront|reste|restent|a été|ont été|se trouve|se trouvent)(?![\p{L}'’-])/iu.test(after)) return "à";
+  if (/^\s+(absolument|d['’]urgence|en urgence|de toute urgence|en priorité|au plus vite|sans faute|pour (demain|ce soir|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|la semaine))(?![\p{L}'’-])/iu.test(after)) return "à";
+  // A direct object or a time phrase next: the verb of the sentence ("a mangé la souris", "a duré deux heures", "a fini hier").
+  const object = /^\s+((le|la|les|un|une|des|du|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs|ce|cet|cette|ces|deux|trois|quatre|cinq|\d+)\s+(?!(matin|soir|après-midi|midi|nuit|jour|semaine|week-end|weekend|mois|année)(?![\p{L}'’-]))\p{L}|l['’]\p{L}|\p{Lu}\p{Ll}|(hier|avant-hier|longtemps|tout|toute|tous|toutes)(?![\p{L}'’-]))/u.test(after);
+  // The words since the start of the clause: a subject ("Mon frère", "Le film", "Paul") makes "a" its verb.
+  const clause = before.split(/[.!?;:,()«»"“”…]|(?:^|\s)(?:et|mais|ou|donc|car|puis|alors|quand|lorsque|si|que|parce que|comme)\s|qu['’]/iu).pop();
+  const word = "[\\p{L}'’-]+";
+  if (new RegExp(`^\\s*((le|la|les|mon|ma|ton|ta|son|sa|notre|votre|leur|leurs|mes|tes|ses|nos|vos|ce|cet|cette|ces)\\s+|l['’])${word}(\\s+${word})?\\s+$`, "iu").test(clause) ||
+      new RegExp(`^\\s*\\p{Lu}\\p{Ll}+(\\s+\\p{Lu}\\p{Ll}+)?\\s+$`, "u").test(clause)) return "ppas";
+  // Otherwise ("j'ai une question à poser", "une maison à vendre"), only an object makes it the participle ("un homme a volé mon sac").
+  return object ? "ppas" : "à";
 }
 
 function check(text) {
