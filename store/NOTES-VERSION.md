@@ -8,6 +8,7 @@
 - « allèges », le nom d'architecture (« au niveau des allèges de fenêtres »), n'est plus pris pour le verbe « alléger » (on proposait « allégés ») ; « il les allèges » reste corrigé en « allège ». Signalement #81 (Firefox 1.6.0).
 - Espace oubliée après « à » : « ainsi qu'àtous ceux » propose « à tous » (et plus « atout »), « àla » propose « à la ». « àvoir » et « àprès » donnent toujours « avoir » et « après ». Signalement #83 (Chrome 1.6.0).
 - « Noel » est maintenant corrigé en « Noël » aussi au milieu d'une phrase quand le contexte est clair (« joyeux Noel », « le père Noel », « le sapin de Noel ») ; il passait pour un nom propre. Le prénom (« Noel Gallagher », « le frère de Noel ») n'est pas souligné. Signalement #82 (Firefox 1.6.0).
+- « Il connaît la plupart des enfants. Elle répond à sa mère » ne propose plus « répondent » : la règle de « la plupart des » s'arrête à la ponctuation et à un autre sujet. « La plupart des enfants répond » reste corrigé. Signalement #84 (Firefox 1.6.0).
 
 ## 1.6.0
 

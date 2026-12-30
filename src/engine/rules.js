@@ -974,8 +974,10 @@ function fcCustomRules(paragraph, spellChecker, existing) {
     // "La plupart des élèves a réussi" -> ont
     if (t.lower === "plupart" && prevLower === "la" && next && /^(des|de|d’)$/.test(next.lower)) {
       let k = i + 2;
+      // (Not past a punctuation mark or another subject: "Il connaît la plupart des enfants. Elle répond…".)
+      const stop = (x) => /^[,;:.!?…]+$/.test(x.text) || /^(je|j’|tu|il|elle|on|ça|cela)$/.test(x.lower);
       // (Skip the nouns that are also verb forms, "élèves"; but "a" is the verb.)
-      while (tokens[k] && (!isFinite(tokens[k]) || (fcHas(morph(tokens[k]), /:N/) && tokens[k].lower.length > 2)) && k < i + 5) k++;
+      while (tokens[k] && !stop(tokens[k]) && (!isFinite(tokens[k]) || (fcHas(morph(tokens[k]), /:N/) && tokens[k].lower.length > 2)) && k < i + 5) k++;
       if (tokens[k] && fcHas(morph(tokens[k]), /:V[^/]*:3s/) && !fcHas(morph(tokens[k]), /:V[^/]*:3p/)) agree(tokens[k], "3p", "Après « la plupart des », le verbe est au pluriel.");
     }
 

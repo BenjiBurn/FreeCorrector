@@ -502,4 +502,10 @@ module.exports = [
   ["Je vous souhaite un joyeux Noël.", null, null],
   ["Le chanteur Noel Gallagher est en tournée.", null, null],
   ["Liam est le frère de Noel.", null, null],
+  // Signalé depuis l'extension (1.6.0) : « la plupart des » de la phrase précédente mettait « répond » au pluriel.
+  ["Il connaît la plupart des enfants. Elle répond à sa mère en faisant semblant que tout va bien.", null, null],
+  ["Il aime la plupart des gens ! Elle répond à sa mère.", null, null],
+  ["Pour la plupart des gens, elle répond bien.", null, null],
+  ["La plupart des enfants répond à sa mère.", "répond", "répondent"],
+  ["La plupart des jeunes élèves a réussi.", "a", "ont"],
 ];
