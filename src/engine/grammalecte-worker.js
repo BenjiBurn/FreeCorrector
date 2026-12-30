@@ -1000,7 +1000,12 @@ function checkParagraph(paragraph) {
   // "les horaires son affichés" -> sont: the agreement Grammalecte wants with "son" ("affichés" -> affiché) goes too.
   const sonToSont = custom.filter((m) => m.ruleId === "FC_SONT" && /^son$/i.test(m.word));
   const afterSon = (m) => /gn_mon_ton_son/.test(m.ruleId) && sonToSont.some((o) => /^son\s+$/i.test(paragraph.slice(o.offset, m.offset)));
-  const notOverridden = (m) => !overriding.some((o) => overlaps(o, m)) && !afterOnt(m) && !afterMa(m) && !afterSon(m);
+  // "le 1er a marquer des points" -> à: the participle Grammalecte wants after "a" ("marquer" -> marqué) goes too.
+  // Only after a rank or "seul": in "le chat a manger la souris", the participle is the right fix.
+  const aToA = grammar.filter((m) => /conf_à_a_infinitif/.test(m.ruleId) && /^a$/i.test(m.word) &&
+    /(^|[^\p{L}\p{N}])(1ers?|1[eè]?res?|premiers?|premières?|derniers?|dernières?|seule?s?|\p{L}+ièmes?)\s+$/iu.test(paragraph.slice(0, m.offset)));
+  const afterA = (m) => /ppas/.test(m.ruleId) && aToA.some((o) => /^a\s+$/i.test(paragraph.slice(o.offset, m.offset)));
+  const notOverridden = (m) => !overriding.some((o) => overlaps(o, m)) && !afterOnt(m) && !afterMa(m) && !afterSon(m) && !afterA(m);
   const reports = [...spelling.filter(notOverridden), ...grammar.filter(notOverridden), ...custom];
   // The "œ" hints come last: any other report on the word wins.
   const found = [...reports, ...ligatures.filter((l) => !reports.some((m) => overlaps(m, l)))]

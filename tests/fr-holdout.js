@@ -508,4 +508,11 @@ module.exports = [
   ["Pour la plupart des gens, elle répond bien.", null, null],
   ["La plupart des enfants répond à sa mère.", "répond", "répondent"],
   ["La plupart des jeunes élèves a réussi.", "a", "ont"],
+  // Signalé depuis l'extension (1.6.0) : « le 1er a marquer » proposait « à », mais aussi « marqué » pour le verbe.
+  ["Et le 1er a marquer des points dans la chasse au Bebop 😎", "a", "à"],
+  ["Elle est la première a marquer un but.", "a", "à"],
+  ["Et le 1er à marquer des points dans la chasse au Bebop 😎", null, null],
+  ["Le 1er a marqué des points.", null, null],
+  ["Le premier a marqué un but, le dernier a perdu.", null, null],
+  ["Il a marquer un but.", "marquer", "marqué"],
 ];
