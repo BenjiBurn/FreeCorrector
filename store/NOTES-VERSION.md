@@ -1,6 +1,40 @@
 # Notes de version à coller dans les stores
 
-## 1.6.1 (prochaine version, pas encore publiée)
+## 1.6.1
+
+1.6.1 : Firefox, Chrome et Thunderbird (même numéro partout). Signalements #80 à #85, Instagram (ticket GitHub #4). App Windows 0.8.2 avec les mêmes moteurs.
+
+**Français, Firefox et Thunderbird** (« Notes de version » ; Thunderbird : à coller à la main, sans la ligne Instagram ; Chrome : rien à saisir) :
+
+```text
+• Instagram : la correction fonctionne maintenant dans les messages privés.
+• Moins de fausses alertes, grâce à vos signalements : « nous sommes arrivés l’année dernière », « les allèges de fenêtres », « Elle répond » après une phrase qui contient « la plupart des »…
+• Meilleures suggestions : « à tous » pour « àtous », « Noël » pour « joyeux Noel », et une seule correction pour « a » suivi d’un infinitif : « le premier à marquer », mais « Paul a marqué un but ».
+Merci pour vos signalements !
+```
+
+**English** (Firefox and Thunderbird if an English field is offered):
+
+```text
+• Instagram: checking now works in direct messages.
+• Fewer false alarms in French, thanks to your reports: « nous sommes arrivés l’année dernière », « les allèges de fenêtres »…
+• Better French suggestions: « à tous » for « àtous », « Noël » for « joyeux Noel », and a single fix for « a » followed by an infinitive.
+Thank you for your reports!
+```
+
+**Notes aux testeurs** (Firefox et Thunderbird, en anglais) :
+
+```text
+No account or login is needed. Everything runs locally (CSP connect-src 'self'): no network requests, no data collected, no remote code. Our own code is neither minified nor bundled; the engines in vendor/ are unmodified copies of Grammalecte 2.3.0 and harper.js 2.10.0 (see NOTE_FOR_REVIEWERS.md).
+
+1.6.1 adds no permission and no setting.
+- content/main.js: Lexical editors ([data-lexical-editor], the message box of Instagram) are checked even though they carry spellcheck="false", like TinyMCE and CKEditor already are.
+- Checking rules: engine/rules.js and engine/grammalecte-worker.js (French).
+
+Build: download https://github.com/BenjiBurn/FreeCorrector/archive/refs/tags/v1.6.1.zip, run "node scripts/build.js firefox" (or "thunderbird"; Node.js 18+, no dependencies), output in dist/freecorrector-1.6.1-firefox.zip (or -thunderbird.zip).
+
+To test: type "Paul a marquer un but." in any text field (in Thunderbird: in the body of a new message): only "marquer" is underlined, with "marqué" as the suggestion.
+```
 
 **Détail des changements** (pour nous) :
 
