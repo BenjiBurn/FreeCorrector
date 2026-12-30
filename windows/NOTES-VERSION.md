@@ -4,6 +4,26 @@
 dans le champ « Nouveautés de cette version » de la fiche, en français et en anglais
 (1500 caractères au maximum chacune).
 
+## 0.8.2
+
+0.8.2 : les moteurs de l'extension 1.6.1 (signalements #80 à #85). Microsoft Store et installateur du site (qui passe directement de 0.8.0 à 0.8.2). Premier passage par la mise à jour automatique du Store de la 0.8.1 : vérifier qu'elle s'installe sans « Erreur ».
+
+**Français** :
+
+```text
+- Moins de fausses alertes, grâce à vos signalements : « nous sommes arrivés l’année dernière », « les allèges de fenêtres »…
+- Meilleures suggestions : « à tous » pour « àtous », « Noël » pour « joyeux Noel », et une seule correction pour « a » suivi d’un infinitif : « le premier à marquer », mais « Paul a marqué un but ».
+Merci pour vos signalements !
+```
+
+**English** :
+
+```text
+- Fewer false alarms in French, thanks to your reports: « nous sommes arrivés l’année dernière », « les allèges de fenêtres »…
+- Better French suggestions: « à tous » for « àtous », « Noël » for « joyeux Noel », and a single fix for « a » followed by an infinitive.
+Thank you for your reports!
+```
+
 ## 0.8.1
 
 0.8.1 : la version du Store se met à jour toute seule (Microsoft Store seulement ; l'installateur du site reste en 0.8.0, rien ne change pour lui).
