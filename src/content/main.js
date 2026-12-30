@@ -34,8 +34,9 @@
   // Rich text editors that turn the browser's spelling checker off by default
   // (spellcheck="false"): TinyMCE (in its iframe or inline; .mceContentBody up to
   // version 3, still on older sites), CKEditor 4, and CKEditor 5 where the site has
-  // its own spelling checker (Microsoft Teams). Prose all the same.
-  const PROSE_EDITORS = ".mce-content-body, .mceContentBody, .cke_editable, .ck-editor__editable";
+  // its own spelling checker (Microsoft Teams), and Meta's Lexical (Instagram's
+  // and Facebook's message boxes). Prose all the same.
+  const PROSE_EDITORS = ".mce-content-body, .mceContentBody, .cke_editable, .ck-editor__editable, [data-lexical-editor]";
 
   // Sign-in, sign-up and identity fields: user names, e-mail addresses, codes,
   // phone and card numbers… never prose, and a badge there is in the way.

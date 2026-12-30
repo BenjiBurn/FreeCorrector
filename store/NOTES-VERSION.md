@@ -9,7 +9,8 @@
 - Espace oubliée après « à » : « ainsi qu'àtous ceux » propose « à tous » (et plus « atout »), « àla » propose « à la ». « àvoir » et « àprès » donnent toujours « avoir » et « après ». Signalement #83 (Chrome 1.6.0).
 - « Noel » est maintenant corrigé en « Noël » aussi au milieu d'une phrase quand le contexte est clair (« joyeux Noel », « le père Noel », « le sapin de Noel ») ; il passait pour un nom propre. Le prénom (« Noel Gallagher », « le frère de Noel ») n'est pas souligné. Signalement #82 (Firefox 1.6.0).
 - « Il connaît la plupart des enfants. Elle répond à sa mère » ne propose plus « répondent » : la règle de « la plupart des » s'arrête à la ponctuation et à un autre sujet. « La plupart des enfants répond » reste corrigé. Signalement #84 (Firefox 1.6.0).
-- « le 1er a marquer des points » ne propose plus que « à » ; on proposait aussi « marqué » pour le verbe, ce qui donnait « à marqué ». Même chose après « premier », « dernier », « seul », « deuxième »… Signalement #85 (Firefox 1.6.0).
+- « le 1er a marquer des points » ne propose plus que « à » ; on proposait aussi « marqué » pour le verbe, ce qui donnait « à marqué ». Même chose après « premier », « dernier », « seul », « deuxième »… Plus largement, « a » suivi d'un infinitif ne propose plus jamais les deux corrections à la fois : le participe quand « a » est le verbe d'un sujet (« Paul a marquer un but » → « marqué », « le chat a manger la souris » → « mangé »), « à » quand l'infinitif complète un nom (« une question a poser », « une maison a vendre », « la lettre a envoyer est là »). Signalement #85 (Firefox 1.6.0).
+- Instagram (messages) et les autres sites qui utilisent l'éditeur Lexical de Meta : FreeCorrector ne s'y activait pas, car la zone de saisie coupe le correcteur du navigateur (`spellcheck="false"`), ce qu'on prenait pour « pas du texte ». Ticket GitHub #4 (Brave).
 
 ## 1.6.0
 
