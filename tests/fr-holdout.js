@@ -531,4 +531,10 @@ module.exports = [
   ["Il reste certes quelques lags et des lag-spikes ponctuels, mais même si cela dégrade un peu l'expérience, le résultat reste très correct au vu de l'état d'avancement du projet.", null, null],
   ["Le jeu a des lags depuis la mise à jour.", null, null],
   ["Il y a du lag ce soir.", null, null],
+  // Signalé depuis Firefox (1.6.0) : « le problème bloquant ma progression que j'ai rencontré » proposait « rencontrée ».
+  ["Le seul problème bloquant ma progression que j'ai rencontré concerne le rocher sous l'arche, et j'ai pu m'en sortir.", null, null],
+  ["Le bug bloquant la partie que j'ai signalé est corrigé.", null, null],
+  ["Le document concernant la réunion que j'ai rédigé est prêt.", null, null],
+  ["J'ai pleuré en lisant la lettre que j'ai reçu.", "reçu", "reçue"],
+  ["La personne que j'ai rencontré est gentille.", "rencontré", "rencontrée"],
 ];

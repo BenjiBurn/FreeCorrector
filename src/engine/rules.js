@@ -1491,6 +1491,13 @@ function fcEarlierNounAgrees(spellChecker, before, participle) {
     // A noun has its determiner ("un ordre", "le compte rendu"): "a" in "il a", "est" in "c’est" are verbs.
     const det = k > 0 && tokens[k - 1].lower !== "c’" && (/^(l’|d’)$/.test(tokens[k - 1].lower) || fcHas(fcMorph(spellChecker, tokens[k - 1].text), /:D/)) ||
       (k > 0 && fcHas(fcMorph(spellChecker, tokens[k - 1].text), /:N/) && fcHas(ms, /:N/) && !fcHas(ms, /:V[^/]*:(Ip|Iq|Is|If|K|Sp)/));
+    // "Le seul problème bloquant ma progression que j’ai rencontré": the participle links "progression"
+    // to "problème". (Not "en lisant la lettre que j’ai reçue": the gerund goes with the verb.)
+    if (first && !det && /ant$/.test(tok.lower) && fcHas(ms, /:P/)) {
+      if (k > 0 && tokens[k - 1].lower === "en") break;
+      linked = true;
+      continue;
+    }
     if (fcHas(ms, /:V/) && !det && !fcHas(ms, /:A/)) break;
     // ("de demain", "de samedi": a time, not a noun the participle could agree with.)
     if (det && fcHas(ms, /:N/) && !fcHas(ms, /:[GW]/)) {
