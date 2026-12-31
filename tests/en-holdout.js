@@ -109,4 +109,11 @@ module.exports = [
   ["She regifted the vase to her cousin.", null, null],
   ["He regifts everything he gets.", null, null],
   ["Please regsiter before Friday.", "regsiter", "register"],
+  // Signalé depuis l'extension (Windows 0.8.1) : « out of your home » proposait « you're ».
+  ["Roof vents exhaust sewer gases out of your home.", null, null],
+  ["Clean your home, then relax.", null, null],
+  ["I felt a pain in your back.", null, null],
+  ["The door is to your right.", null, null],
+  ["Let me know when your home.", "your", "you're"],
+  ["So glad your back!", "your", "you're"],
 ];

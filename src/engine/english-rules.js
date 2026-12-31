@@ -193,7 +193,9 @@ export function englishRules(paragraph, existing, frequency = () => 0) {
 
     // "Your welcome", "your right" -> "you're"
     if (t.lower === "your" && next && /^(welcome|right|wrong|going|not|so|very|too|always|never|being|doing|getting|making|coming|the|a|an|kidding|joking|amazing|awesome|beautiful|crazy|lucky|sure|done|late|early)$/.test(next.lower) &&
-        !(next.lower === "right" && next2 && /^(hand|side|arm|leg|eye|ear|foot|now)$/.test(next2.lower))) {
+        !(next.lower === "right" && next2 && /^(hand|side|arm|leg|eye|ear|foot|now)$/.test(next2.lower)) &&
+        // ("Turn to your right": the side)
+        !(next.lower === "right" && prev && /^(to|on|at|from|within)$/.test(prev.lower))) {
       add(t.start, t.end, "you're", "Did you mean “you're” (you are)?", { override: /^(the|a|an)$/.test(next.lower) });
     }
 
@@ -1810,7 +1812,12 @@ function roundFourRules(toks, i, paragraph, add, frequency) {
   // "Let me know when your back" -> you're
   if (t.lower === "your" && /^(back|home|here|there|ready|free|available|finished|done|right|welcome|sure|late|online|outside|inside|awake|asleep|away|busy|almost)$/.test(R1) &&
       (atEnd || isPunct(next2) || !next2 || /^(from|and|so|with|to|at|in|on|now|yet|or|then|already|because)$/.test(R2)) &&
-      !(R1 === "back" && next2 && /^(pain|door|yard|seat|pocket|garden|teeth)$/.test(R2))) {
+      !(R1 === "back" && next2 && /^(pain|door|yard|seat|pocket|garden|teeth)$/.test(R2)) &&
+      // ("out of your home", "a pain in your back", "on your right": a noun after a preposition)
+      !/^(of|in|on|at|to|from|into|onto|for|with|around|inside|outside|near|behind|under|over|through|across|against|by|about|without)$/.test(L1) &&
+      // ("Clean your home", "Your home and garden": "home" is mostly a noun, "you're" needs a clause that calls for it)
+      (R1 !== "home" || (/^(when|whenever|if|once|until|till|while|because|since|unless|that|hope|think|guess|glad)$/.test(L1) ? !/^(and|at|in|on|to)$/.test(R2) :
+        (!prev || isPunct(prev)) && (/^(already|now)$/.test(R2) || R2 === "from" && /^(work|school|vacation|holiday)$/.test(toks[i + 3]?.lower ?? ""))))) {
     fix("you're", "Did you mean “you're” (you are)?", t.start, t.end);
   }
   // "The soup was to salty" -> too

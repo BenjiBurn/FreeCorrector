@@ -1,5 +1,11 @@
 # Notes de version à coller dans les stores
 
+## 1.6.2 (prochaine version, pas encore publiée)
+
+**Détail des changements** (pour nous) :
+
+- Anglais : « Roof vents exhaust sewer gases out of your home » ne propose plus « you're ». « Your » n'est plus souligné devant « home » (sauf « when your home », « I hope your home »…), ni après une préposition (« a pain in your back », « to your right »). « Let me know when your home » et « so glad your back » restent corrigés. Signalement #89 (Windows 0.8.1).
+
 ## 1.6.1
 
 1.6.1 : Firefox, Chrome et Thunderbird (même numéro partout). Signalements #80 à #85, Instagram (ticket GitHub #4). App Windows 0.8.2 avec les mêmes moteurs.
