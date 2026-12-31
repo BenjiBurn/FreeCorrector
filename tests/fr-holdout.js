@@ -527,4 +527,8 @@ module.exports = [
   ["La lettre a envoyer est sur la table.", "a", "à"],
   ["Un exercice a faire pour demain.", "a", "à"],
   ["Tu as quelque chose a manger ?", "a", "à"],
+  // Signalé depuis Firefox (1.6.0) : « lags » (pluriel de « lag », accepté) proposait « l'ag ».
+  ["Il reste certes quelques lags et des lag-spikes ponctuels, mais même si cela dégrade un peu l'expérience, le résultat reste très correct au vu de l'état d'avancement du projet.", null, null],
+  ["Le jeu a des lags depuis la mise à jour.", null, null],
+  ["Il y a du lag ce soir.", null, null],
 ];

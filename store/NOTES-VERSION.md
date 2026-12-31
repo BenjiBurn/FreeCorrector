@@ -5,6 +5,7 @@
 **Détail des changements** (pour nous) :
 
 - Anglais : « Roof vents exhaust sewer gases out of your home » ne propose plus « you're ». « Your » n'est plus souligné devant « home » (sauf « when your home », « I hope your home »…), ni après une préposition (« a pain in your back », « to your right »). « Let me know when your home » et « so glad your back » restent corrigés. Signalement #89 (Windows 0.8.1).
+- « lags », le pluriel de « lag » (jeux vidéo, informatique), n'est plus pris pour une faute (on proposait « l'ag »). Signalement #87 (Firefox 1.6.0).
 
 ## 1.6.1
 

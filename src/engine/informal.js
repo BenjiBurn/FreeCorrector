@@ -60,7 +60,7 @@ self.FC_INFORMAL_WORDS = new Set([
   "localhost", "publickey", "stdout", "stderr", "stdin", "sudo", "async", "config", "configs",
   // DIY and gaming words French uses every day ("du placo", "farmer de l’or")
   "placo", "placos", "farmer", "farme", "farmes", "farment", "farmé", "farmée", "farmez", "farmait", "farming",
-  "loot", "looter", "nerf", "nerfé", "buff", "buffé", "stuff", "stuffé", "rush", "rusher", "spawn", "respawn", "skin", "skins", "lag", "laguer",
+  "loot", "looter", "nerf", "nerfé", "buff", "buffé", "stuff", "stuffé", "rush", "rusher", "spawn", "respawn", "skin", "skins", "lag", "lags", "laguer",
   // "5 Wind spottées", "spotter des avions": spot, as in games and plane spotting
   "spotter", "spotte", "spottes", "spottent", "spottez", "spotté", "spottée", "spottés", "spottées", "spotting", "spotteur", "spotteurs", "spotters",
   // Car words ("une 208 rebadgée": the same car sold under another brand)
