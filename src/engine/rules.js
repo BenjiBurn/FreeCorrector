@@ -2198,6 +2198,15 @@ function fcRoundFourRules(tokens, i, { add, morph, apo, paragraph, spellChecker 
   if (t.lower === "résolut" && /^(en|été|est|a|ai|as|avons|avez|ont|sont|être|marqué|marque|passé|passe|considéré|sujet|problème|ticket|bug)$/.test(L1)) {
     add(t, "résolu", "Le participe passé « résolu » ; « résolut » est un passé simple.", true);
   }
+  // "concernant le compte Twilio compromit." -> compromis (the verb always has an object: none follows here)
+  // (Not after a pronoun or a relative: "il la compromit", "l’affaire que le ministre compromit".)
+  if (t.lower === "compromit" && prev && !isBoundary(prev) && (isBoundary(next) || R1 === "par") &&
+      !/^(il|elle|on|qui|se|s’|me|m’|te|t’|le|la|l’|les|nous|vous|ne|n’|y|en|est|était|été|a)$/.test(L1) &&
+      !tokens.slice(Math.max(0, i - 8), i).some((x) => /^(que|qu’|dont|où)$/.test(x.lower))) {
+    const agree = fcNearestNoun(tokens, i, morph, null);
+    const form = agree?.gender === "f" ? (agree.number === "p" ? "compromises" : "compromise") : "compromis";
+    add(t, form, `Le participe passé « ${form} » ; « compromit » est un passé simple.`, true);
+  }
   // "Maxime la déjà fait" -> l’a (an adverb, then a participle)
   if (t.lower === "la" && /^(déjà|jamais|toujours|bien|enfin|pas|vraiment|souvent|presque|même|encore)$/.test(R1) &&
       next2 && fcHas(morph(next2), /:Q/) && !fcHas(morph(next2), /:Y/) && prev && !fcHas(morph(prev), /:R|:D/)) {

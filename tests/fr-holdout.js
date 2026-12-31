@@ -537,4 +537,11 @@ module.exports = [
   ["Le document concernant la réunion que j'ai rédigé est prêt.", null, null],
   ["J'ai pleuré en lisant la lettre que j'ai reçu.", "reçu", "reçue"],
   ["La personne que j'ai rencontré est gentille.", "rencontré", "rencontrée"],
+  // Signalé depuis Firefox (1.6.0) : « le compte Twilio compromit » (compromis) n'était pas détecté.
+  ["Plus rien depuis un peu plus de 48h de mon côté, concernant le compte Twilio compromit.", "compromit", "compromis"],
+  ["Il faut changer la clé compromit.", "compromit", "compromise"],
+  ["Plus rien depuis 48h, concernant le compte Twilio compromis.", null, null],
+  ["Le scandale compromit sa carrière.", null, null],
+  ["C'est l'affaire que le ministre compromit.", null, null],
+  ["Il la compromit.", null, null],
 ];
