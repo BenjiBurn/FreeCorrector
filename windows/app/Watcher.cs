@@ -33,7 +33,7 @@ namespace FreeCorrector
         };
 
         readonly Func<string, Task<List<Match>?>> check;
-        readonly Action<List<Mark>> publish;
+        readonly Action<List<Mark>, Badge?> publish;
         readonly ConcurrentQueue<Action> jobs = new();
         readonly Dictionary<int, string> processNames = new();
         readonly int ownPid = Environment.ProcessId;
@@ -62,7 +62,7 @@ namespace FreeCorrector
 
         // `check` runs the engines on a normalized text (it is called from this
         // thread and may complete on any thread).
-        public Watcher(Func<string, Task<List<Match>?>> check, Action<List<Mark>> publish)
+        public Watcher(Func<string, Task<List<Match>?>> check, Action<List<Mark>, Badge?> publish)
         {
             this.check = check;
             this.publish = publish;
@@ -112,7 +112,7 @@ namespace FreeCorrector
             nextRead = DateTime.MinValue;
             matches = new();
             anchors = new();
-            Publish(new());
+            Publish(new(), null);
         }
 
         // WinUI 3 applications with a WebView2 (WhatsApp): UI Automation's focus
@@ -209,6 +209,7 @@ namespace FreeCorrector
             // The boxes follow scrolling, resizing and window moves.
             var bounds = field.Bounds();
             var marks = new List<Mark>();
+            var shown = new List<Match>();
             for (var i = 0; i < matches.Count; i++)
             {
                 if (anchors[i] is not { } anchor) continue;
@@ -219,10 +220,12 @@ namespace FreeCorrector
                 // so the mark could stay under the finished word.
                 var end = matches[i].Offset + matches[i].Length;
                 if (end == editEnd && IsWordChar(text!, end - 1)) continue;
+                // (Counted by the badge even when scrolled out of sight.)
+                shown.Add(matches[i]);
                 var boxes = anchor.Boxes().Where(b => b.IntersectsWith(bounds)).ToArray();
                 if (boxes.Length > 0) marks.Add(new Mark(matches[i], boxes));
             }
-            Publish(marks);
+            Publish(marks, BadgeFor(bounds, shown));
         }
 
         // While the user types: the marks before and after the edit stay (moved
@@ -275,12 +278,24 @@ namespace FreeCorrector
             lastSignature = null;
         }
 
-        void Publish(List<Mark> marks)
+        void Publish(List<Mark> marks, Badge? badge)
         {
-            var signature = string.Join("|", marks.Select(m => m.Match.GetHashCode() + ":" + string.Join(";", m.Boxes)));
+            var signature = string.Join("|", marks.Select(m => m.Match.GetHashCode() + ":" + string.Join(";", m.Boxes))) + "#" + badge;
             if (signature == lastSignature) return;
             lastSignature = signature;
-            publish(marks);
+            publish(marks, badge);
+        }
+
+        // The badge of the field: at the bottom right of the part of it that is
+        // inside its window (a document taller than the window: Word). None on a
+        // field too small to hold it.
+        Badge? BadgeFor(System.Windows.Rect bounds, List<Match> shown)
+        {
+            if (Native.GetWindowRect(Native.GetForegroundWindow(), out var w))
+                bounds.Intersect(new System.Windows.Rect(w.Left, w.Top, Math.Max(0, w.Right - w.Left), Math.Max(0, w.Bottom - w.Top)));
+            if (bounds.IsEmpty || bounds.Width < 60 || bounds.Height < 16) return null;
+            var minor = shown.Count > 0 && !shown.Any(m => m.Category is "spelling" or "grammar");
+            return new Badge(bounds, shown.Count, minor, !fresh && shown.Count == 0);
         }
 
         // The editable prose field behind an element, or null.

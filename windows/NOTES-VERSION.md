@@ -4,6 +4,26 @@
 dans le champ « Nouveautés de cette version » de la fiche, en français et en anglais
 (1500 caractères au maximum chacune).
 
+## 0.8.3 (prochaine version, pas encore publiée)
+
+0.8.3 : la pastille de l'extension dans les applications Windows (ticket GitHub #5 de Cyril012), avec un interrupteur « Afficher la pastille » dans les réglages. Plus les moteurs de la prochaine version de l'extension (signalements #86 à #89).
+
+**Français** :
+
+```text
+- Nouveau : une pastille en bas à droite du champ où vous écrivez (Word, Outlook, Teams…), comme dans le navigateur : le nombre de fautes, ou une coche verte. Vous voyez d’un coup d’œil que FreeCorrector surveille le champ. Elle se masque dans les réglages (« Afficher la pastille »).
+- Moins de fausses alertes, grâce à vos signalements.
+Merci pour vos signalements !
+```
+
+**English** :
+
+```text
+- New: a badge at the bottom right of the field you are typing in (Word, Outlook, Teams…), as in the browser: the number of mistakes, or a green tick. You can see at a glance that FreeCorrector is watching the field. It can be hidden in the settings (“Show the badge”).
+- Fewer false alarms, thanks to your reports.
+Thank you for your reports!
+```
+
 ## 0.8.2
 
 0.8.2 : les moteurs de l'extension 1.6.1 (signalements #80 à #85). Microsoft Store et installateur du site (qui passe directement de 0.8.0 à 0.8.2). Premier passage par la mise à jour automatique du Store de la 0.8.1 : vérifier qu'elle s'installe sans « Erreur ».

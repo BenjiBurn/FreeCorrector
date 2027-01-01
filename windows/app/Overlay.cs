@@ -34,9 +34,10 @@ namespace FreeCorrector
         }
 
         // The line and its width are those of "Apparence du soulignement" (Theme).
-        public void Draw(List<Mark> marks)
+        public void Draw(List<Mark> marks, Badge? badge)
         {
             canvas.Children.Clear();
+            if (badge != null && Theme.ShowBadge) canvas.Children.Add(Counter(badge));
             var width = Theme.Width;
             foreach (var mark in marks)
             {
@@ -49,6 +50,51 @@ namespace FreeCorrector
                     canvas.Children.Add(Theme.Line == "wavy" ? Wave(a, b, brush, width) : Straight(a, b, brush, width, Theme.Line));
                 }
             }
+        }
+
+        // The extension's counter (content/styles.js, .fc-badge): a 22-pixel disc
+        // 4 pixels inside the bottom right corner of the field, centred on a
+        // single line. Only to look at: the clicks go through, like everywhere here.
+        const double BadgeSize = 22;
+
+        UIElement Counter(Badge badge)
+        {
+            var corner = PointFromScreen(new Point(badge.Field.Right, badge.Field.Bottom));
+            var origin = PointFromScreen(new Point(badge.Field.Left, badge.Field.Top));
+            var height = corner.Y - origin.Y;
+            var top = height < BadgeSize + 12 ? origin.Y + (height - BadgeSize) / 2 : corner.Y - BadgeSize - 4;
+            var background = badge.Count > 0 ? Theme.Category(badge.OnlyMinor ? "grammar" : "spelling") : badge.Checking ? Theme.Checking : Theme.Ok;
+            var disc = new Grid
+            {
+                Width = BadgeSize,
+                Height = BadgeSize,
+                Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 3, ShadowDepth = 1, Direction = 270, Opacity = 0.25 },
+            };
+            disc.Children.Add(new System.Windows.Shapes.Ellipse { Fill = background });
+            if (badge.Count > 0)
+                disc.Children.Add(new TextBlock
+                {
+                    Text = badge.Count > 99 ? "99+" : badge.Count.ToString(),
+                    Foreground = Brushes.White,
+                    FontFamily = new FontFamily("Segoe UI"),
+                    FontWeight = FontWeights.SemiBold,
+                    FontSize = badge.Count > 99 ? 9 : 11,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                });
+            else if (!badge.Checking)
+                disc.Children.Add(new System.Windows.Shapes.Path
+                {
+                    Data = Geometry.Parse("M6.5,11.5 L9.5,14.5 L15.5,8"),
+                    Stroke = Brushes.White,
+                    StrokeThickness = 2,
+                    StrokeStartLineCap = PenLineCap.Round,
+                    StrokeEndLineCap = PenLineCap.Round,
+                    StrokeLineJoin = PenLineJoin.Round,
+                });
+            Canvas.SetLeft(disc, corner.X - BadgeSize - 4);
+            Canvas.SetTop(disc, top);
+            return disc;
         }
 
         // A zigzag along the bottom of the box: 2 pixels high and 1.4 thick at

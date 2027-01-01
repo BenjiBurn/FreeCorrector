@@ -29,6 +29,11 @@ namespace FreeCorrector
     // A match as shown: its boxes are in screen pixels, one per line.
     sealed record Mark(Match Match, Rect[] Boxes);
 
+    // The badge at the bottom right of the field being watched, as in the
+    // extension: the number of mistakes, grey while the text waits for its
+    // check, a green tick when there is nothing to fix. `Field` is in screen pixels.
+    sealed record Badge(Rect Field, int Count, bool OnlyMinor, bool Checking);
+
     // The interface follows Windows' language: French, or English for anything
     // else. FREECORRECTOR_LANG=fr or en chooses (the Store's screenshots).
     static class L
@@ -70,9 +75,14 @@ namespace FreeCorrector
         public static double Width { get; private set; } = 2;
         public static event Action? UnderlineChanged;
         static Brush spelling = Freeze("#e5484d"), grammar = Freeze("#f5a524"), style = Freeze("#3b82f6");
+        // "Afficher la pastille" (the settings window: engine/options-app.js), on
+        // unless turned off; a change draws again too (UnderlineChanged).
+        public static bool ShowBadge { get; private set; } = true;
+        public static readonly Brush Ok = Freeze("#2fa86b"), Checking = Freeze("#6b7280");
 
         public static void Underline(JsonElement settings)
         {
+            ShowBadge = !(settings.TryGetProperty("appBadge", out var badge) && badge.ValueKind == JsonValueKind.False);
             if (!settings.TryGetProperty("underlineLook", out var look) || look.ValueKind != JsonValueKind.Object) return;
             try
             {

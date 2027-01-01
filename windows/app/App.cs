@@ -90,7 +90,7 @@ namespace FreeCorrector
             {
                 var thread = new Thread(() =>
                 {
-                    try { new Watcher(Check, _ => { }).Probe(probe); }
+                    try { new Watcher(Check, (_, _) => { }).Probe(probe); }
                     catch (Exception e) { Log.Write("probe: " + e); }
                     app.Dispatcher.BeginInvoke(() => app.Shutdown());
                 });
@@ -103,11 +103,13 @@ namespace FreeCorrector
             overlay.Show();
             var card = new Card();
             var marks = new List<Mark>();
+            Badge? badge = null;
             Watcher watcher = null!;
-            watcher = new Watcher(Check, list => app.Dispatcher.BeginInvoke(() =>
+            watcher = new Watcher(Check, (list, shown) => app.Dispatcher.BeginInvoke(() =>
             {
                 marks = list;
-                overlay.Draw(list);
+                badge = shown;
+                overlay.Draw(list, shown);
                 if (card.IsVisible && !list.Any(card.Shows)) card.Hide();
             }));
             card.Replace = (match, replacement) => { watcher.Replace(match, replacement); Review.Count(); };
@@ -119,8 +121,8 @@ namespace FreeCorrector
             var settings = await engine.GetSettingsAsync();
             Theme.Mode = ThemeOf(settings);
             Theme.Underline(settings);
-            // "Apparence du soulignement" changed: the same marks, drawn again.
-            Theme.UnderlineChanged += () => app.Dispatcher.BeginInvoke(() => overlay.Draw(marks));
+            // "Apparence du soulignement" or the badge's switch changed: the same marks, drawn again.
+            Theme.UnderlineChanged += () => app.Dispatcher.BeginInvoke(() => overlay.Draw(marks, badge));
             watcher.Enabled = settings.GetProperty("enabled").GetBoolean();
             watcher.Start();
             FollowMouse(card, () => marks);
